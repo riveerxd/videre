@@ -89,7 +89,7 @@ onBeforeUnmount(() => {
         <NuxtImg src="/logo.png" alt="" width="80" height="54" class="h-9 w-auto" format="webp" loading="eager" />
         <span class="leading-tight">
           <span class="block text-[1.15rem] font-semibold">Videre</span>
-          <span class="block text-[0.75rem] text-muted">oční a estetické centrum</span>
+          <span class="block whitespace-nowrap text-[0.75rem] text-muted">oční a estetické centrum</span>
         </span>
       </NuxtLink>
 
@@ -149,7 +149,7 @@ onBeforeUnmount(() => {
       </nav>
 
       <div class="flex items-center gap-2">
-        <NuxtLink to="/#ordinace" class="btn-primary hidden sm:inline-flex"><Phone class="h-4 w-4" aria-hidden="true" />Objednat se</NuxtLink>
+        <NuxtLink to="/#ordinace" class="btn-primary hidden whitespace-nowrap sm:inline-flex"><Phone class="h-4 w-4" aria-hidden="true" />Objednat se</NuxtLink>
 
         <Sheet v-model:open="mobileOpen">
           <SheetTrigger as-child>
