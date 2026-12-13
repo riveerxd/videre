@@ -42,8 +42,89 @@ const navRoot = ref<HTMLElement | null>(null)
 
 const groupActive = (group: NavGroup) => group.links.some(l => route.path === l.href)
 
+let openedByHover = false
+let hoverTimer: ReturnType<typeof setTimeout> | undefined
+
 const toggle = (label: string) => {
+  if (openGroup.value === label && openedByHover) {
+    openedByHover = false
+    return
+  }
+  openedByHover = false
   openGroup.value = openGroup.value === label ? null : label
+}
+
+// desktop dropdowns open on hover intent
+const onEnter = (label: string, e: PointerEvent) => {
+  if (e.pointerType !== 'mouse') return
+  clearTimeout(hoverTimer)
+  hoverTimer = setTimeout(() => {
+    if (openGroup.value !== label) openedByHover = true
+    openGroup.value = label
+  }, openGroup.value ? 0 : 90)
+}
+
+const onLeave = (e: PointerEvent) => {
+  if (e.pointerType !== 'mouse') return
+  clearTimeout(hoverTimer)
+  hoverTimer = setTimeout(() => (openGroup.value = null), 220)
+}
+
+const menuLinks = (label: string) =>
+  [...(navRoot.value?.querySelectorAll<HTMLAnchorElement>(`#menu-${label} a`) ?? [])]
+
+const openAndFocus = async (label: string, last = false) => {
+  openGroup.value = label
+  await nextTick()
+  const links = menuLinks(label)
+  links[last ? links.length - 1 : 0]?.focus()
+}
+
+const onMenuKey = (label: string, e: KeyboardEvent) => {
+  const links = menuLinks(label)
+  const i = links.indexOf(document.activeElement as HTMLAnchorElement)
+  const go = (n: number) => { e.preventDefault(); links[(n + links.length) % links.length]?.focus() }
+  if (e.key === 'ArrowDown') go(i + 1)
+  else if (e.key === 'ArrowUp') go(i - 1)
+  else if (e.key === 'Home') go(0)
+  else if (e.key === 'End') go(links.length - 1)
+}
+
+// swipe right closes the phone menu
+const swipe = { x: 0, y: 0, dx: 0, t: 0, id: -1, state: 'idle' as 'idle' | 'pending' | 'drag' }
+
+const onSheetDown = (e: PointerEvent) => {
+  if (e.pointerType === 'mouse') return
+  Object.assign(swipe, { x: e.clientX, y: e.clientY, dx: 0, t: e.timeStamp, id: e.pointerId, state: 'pending' })
+}
+
+const onSheetMove = (e: PointerEvent) => {
+  if (swipe.state === 'idle' || e.pointerId !== swipe.id) return
+  const el = e.currentTarget as HTMLElement
+  const dx = e.clientX - swipe.x
+  const dy = e.clientY - swipe.y
+  if (swipe.state === 'pending') {
+    if (Math.hypot(dx, dy) < 8) return
+    if (Math.abs(dy) > Math.abs(dx) || dx < 0) { swipe.state = 'idle'; return }
+    swipe.state = 'drag'
+    try { el.setPointerCapture(e.pointerId) } catch {}
+    el.style.transition = 'none'
+  }
+  swipe.dx = Math.max(0, dx)
+  el.style.transform = `translateX(${swipe.dx}px)`
+}
+
+const onSheetUp = (e: PointerEvent) => {
+  if (swipe.state !== 'drag' || e.pointerId !== swipe.id) { swipe.state = 'idle'; return }
+  swipe.state = 'idle'
+  const el = e.currentTarget as HTMLElement
+  const speed = swipe.dx / Math.max(1, e.timeStamp - swipe.t)
+  if (swipe.dx > el.offsetWidth * 0.3 || speed > 0.5) {
+    mobileOpen.value = false
+    return
+  }
+  el.style.transition = 'transform 250ms var(--ease-out)'
+  el.style.transform = ''
 }
 
 const onKeydown = (e: KeyboardEvent) => {
@@ -95,16 +176,24 @@ onBeforeUnmount(() => {
 
       <nav ref="navRoot" aria-label="Hlavní navigace" class="hidden lg:block" @focusout="onFocusOut">
         <ul class="flex items-center gap-1">
-          <li v-for="item in nav" :key="item.label" class="relative">
+          <li
+            v-for="item in nav"
+            :key="item.label"
+            class="relative"
+            @pointerenter="isGroup(item) && onEnter(item.label, $event)"
+            @pointerleave="isGroup(item) && onLeave($event)"
+          >
             <template v-if="isGroup(item)">
               <button
                 type="button"
                 :data-group="item.label"
-                class="flex min-h-[48px] items-center gap-1 rounded-control px-3 transition-colors duration-150 hover:text-accent"
+                class="press flex min-h-[48px] items-center gap-1 rounded-control px-3 hover:text-accent active:bg-tint"
                 :class="groupActive(item) ? 'font-medium text-accent' : ''"
                 :aria-expanded="openGroup === item.label"
                 :aria-controls="`menu-${item.label}`"
                 @click="toggle(item.label)"
+                @keydown.down.prevent="openAndFocus(item.label)"
+                @keydown.up.prevent="openAndFocus(item.label, true)"
               >
                 {{ item.label }}
                 <ChevronDown
@@ -115,19 +204,19 @@ onBeforeUnmount(() => {
               </button>
               <Transition
                 enter-active-class="transition duration-200 [transition-timing-function:var(--ease-out)]"
-                enter-from-class="opacity-0 -translate-y-1"
+                enter-from-class="opacity-0 -translate-y-1 scale-[0.97]"
                 leave-active-class="transition duration-150 [transition-timing-function:var(--ease-in)]"
-                leave-to-class="opacity-0 -translate-y-1"
+                leave-to-class="opacity-0 -translate-y-1 scale-[0.97]"
               >
                 <ul
                   v-show="openGroup === item.label"
                   :id="`menu-${item.label}`"
-                  class="panel absolute left-0 top-full mt-1 min-w-[17rem] p-2 shadow-[0_2px_4px_rgb(16_29_33/0.08),0_12px_32px_rgb(16_29_33/0.10)]"
+                  class="panel absolute left-0 top-full mt-1 min-w-[17rem] origin-top-left p-2 shadow-[0_2px_4px_rgb(16_29_33/0.08),0_12px_32px_rgb(16_29_33/0.10)]"
                 >
-                  <li v-for="link in item.links" :key="link.href">
+                  <li v-for="link in item.links" :key="link.href" @keydown="onMenuKey(item.label, $event)">
                     <NuxtLink
                       :to="link.href"
-                      class="flex min-h-[44px] items-center rounded-control px-3 transition-colors duration-150 hover:bg-tint"
+                      class="flex min-h-[44px] items-center rounded-control px-3 transition-colors duration-150 hover:bg-tint active:bg-tint-strong"
                       active-class="font-medium text-accent"
                     >
                       {{ link.label }}
@@ -139,7 +228,7 @@ onBeforeUnmount(() => {
             <NuxtLink
               v-else
               :to="item.href"
-              class="flex min-h-[48px] items-center rounded-control px-3 transition-colors duration-150 hover:text-accent"
+              class="press flex min-h-[48px] items-center rounded-control px-3 hover:text-accent active:bg-tint"
               active-class="font-medium text-accent"
             >
               {{ item.label }}
@@ -155,25 +244,33 @@ onBeforeUnmount(() => {
           <SheetTrigger as-child>
             <button
               type="button"
-              class="flex h-12 w-12 items-center justify-center rounded-control border border-line lg:hidden"
+              class="press flex h-12 w-12 items-center justify-center rounded-control border border-line active:bg-tint lg:hidden"
               aria-label="Otevřít menu"
             >
               <Menu class="h-6 w-6" aria-hidden="true" />
             </button>
           </SheetTrigger>
-          <SheetContent side="right" class="w-[min(22rem,90vw)] overflow-y-auto bg-surface p-6">
+          <SheetContent
+            side="right"
+            class="w-[min(22rem,90vw)] touch-pan-y overflow-y-auto bg-surface p-6"
+            @pointerdown="onSheetDown"
+            @pointermove="onSheetMove"
+            @pointerup="onSheetUp"
+            @pointercancel="onSheetUp"
+          >
             <SheetTitle class="text-[1.1rem] font-semibold">Menu</SheetTitle>
             <SheetDescription class="sr-only">Odkazy na stránky webu Videre</SheetDescription>
             <nav aria-label="Mobilní navigace" class="mt-4">
               <ul class="space-y-4">
-                <li v-for="item in nav" :key="item.label">
+                <li v-for="(item, n) in nav" :key="item.label" class="sheet-item" :style="{ '--i': n }">
                   <template v-if="isGroup(item)">
                     <p class="px-3 text-[0.85rem] text-muted">{{ item.label }}</p>
                     <ul>
                       <li v-for="link in item.links" :key="link.href">
                         <NuxtLink
                           :to="link.href"
-                          class="flex min-h-[48px] items-center rounded-control px-3 hover:bg-tint"
+                          class="press flex min-h-[48px] items-center rounded-control px-3 hover:bg-tint active:bg-tint-strong"
+                    @click="mobileOpen = false"
                           active-class="font-medium text-accent"
                         >{{ link.label }}</NuxtLink>
                       </li>
@@ -182,12 +279,13 @@ onBeforeUnmount(() => {
                   <NuxtLink
                     v-else
                     :to="item.href"
-                    class="flex min-h-[48px] items-center rounded-control px-3 hover:bg-tint"
+                    class="press flex min-h-[48px] items-center rounded-control px-3 hover:bg-tint active:bg-tint-strong"
+                    @click="mobileOpen = false"
                     active-class="font-medium text-accent"
                   >{{ item.label }}</NuxtLink>
                 </li>
               </ul>
-              <NuxtLink to="/#ordinace" class="btn-primary mt-6 w-full"><Phone class="h-4 w-4" aria-hidden="true" />Objednat se</NuxtLink>
+              <NuxtLink to="/#ordinace" class="btn-primary sheet-item mt-6 w-full" :style="{ '--i': nav.length }" @click="mobileOpen = false"><Phone class="h-4 w-4" aria-hidden="true" />Objednat se</NuxtLink>
             </nav>
           </SheetContent>
         </Sheet>

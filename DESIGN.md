@@ -13,6 +13,6 @@ Every token has a reason tied to this clinic. Change the reason before the value
 | Type | Lexend, root 16px on phones and 17px from 640px | Lexend was made for reading fluency. 17px on larger screens because patients skew older; phones stay at the browser default so the page does not read as zoomed in, and anyone can zoom further. Tabular figures on hours and prices so columns line up. |
 | Radius | 10px controls, 16px panels and tiles | One soft scale for the whole site. Rounded enough to feel calm, not enough to look like a phone app. |
 | Theme | Light only | The clinic's signs and print are white and cyan, and nobody books an eye exam at 2 am. |
-| Motion | 150ms colour changes, 200ms menus, hero text rises once on load | Only the hero moves, to show the reading order. Everything below is there when you scroll to it. CSS only, never hides the hero photo, off when the system asks for reduced motion. |
+| Motion | 100ms press, 150ms colour changes, 200ms in and 150ms out for menus, hero text rises once on load | Every tap shows a press within 100ms, hover effects only run on a mouse, the phone menu slides its items in and closes on a swipe right. Only the hero moves on load, to show the reading order. Everything below is there when you scroll to it. CSS only, never hides the hero photo, off when the system asks for reduced motion. |
 
 The hero is the two door plates of the offices: name, address, today's hours and the phone number. Those are the first four things a patient looks for.
