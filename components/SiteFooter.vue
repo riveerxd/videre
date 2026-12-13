@@ -6,9 +6,9 @@ const year = new Date().getFullYear()
 
 <template>
   <footer class="mt-24 border-t border-line bg-surface">
-    <div class="wrap py-10">
+    <div class="wrap py-10 text-center sm:text-left">
       <h2 class="text-[1rem] font-medium">Spolupracujeme s pojišťovnami</h2>
-      <ul class="mt-5 flex flex-wrap items-center gap-x-8 gap-y-5">
+      <ul class="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 sm:justify-start">
         <li v-for="logo in insurers" :key="logo.src">
           <NuxtImg :src="logo.src" :alt="logo.alt" height="40" class="h-8 w-auto max-w-[9rem] object-contain" loading="lazy" />
         </li>
@@ -16,7 +16,7 @@ const year = new Date().getFullYear()
     </div>
 
     <div class="border-t border-line">
-      <div class="wrap grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="wrap grid gap-10 py-10 text-center sm:grid-cols-2 sm:text-left lg:grid-cols-4">
         <div v-for="office in offices" :key="office.slug">
           <h2 class="font-medium">
             <NuxtLink :to="`/ordinace/${office.slug}`" class="inline-flex min-h-[44px] items-center hover:text-accent hover:underline">{{ office.name }}</NuxtLink>
@@ -49,7 +49,7 @@ const year = new Date().getFullYear()
     </div>
 
     <div class="border-t border-line">
-      <div class="wrap flex flex-wrap justify-between gap-2 py-5 text-[0.85rem] text-muted">
+      <div class="wrap flex flex-col items-center gap-2 py-5 text-[0.85rem] text-muted sm:flex-row sm:justify-between">
         <p>© {{ year }} {{ company.name }}</p>
         <p>Web: <a href="https://riveer.cz/" class="link" rel="noopener">river</a></p>
       </div>

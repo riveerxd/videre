@@ -25,13 +25,13 @@ const rows = computed(() =>
             {{ row.label }}
             <span v-if="now?.day === row.day" class="sr-only">(dnes)</span>
           </th>
-          <td class="py-2 pr-2 text-right">
+          <td class="whitespace-nowrap py-2 pr-2 text-right">
             <template v-for="(range, i) in row.ranges" :key="range"><span class="whitespace-nowrap">{{ range }}{{ i < row.ranges.length - 1 ? ',' : '' }}</span>{{ ' ' }}</template>
           </td>
         </tr>
         <tr class="border-t border-line" :class="now && (now.day === 0 || now.day === 6) ? 'bg-tint font-medium' : ''">
           <th scope="row" class="py-2 pl-2 pr-4 font-normal text-muted">Sobota, neděle</th>
-          <td class="py-2 pr-2 text-right">zavřeno</td>
+          <td class="whitespace-nowrap py-2 pr-2 text-right">zavřeno</td>
         </tr>
       </tbody>
     </table>

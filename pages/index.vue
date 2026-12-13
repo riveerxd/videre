@@ -78,7 +78,7 @@ const routes = [
 <template>
   <div>
     <section class="bg-tint" aria-labelledby="titulek">
-      <div class="wrap grid items-center gap-8 py-10 sm:py-14 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
+      <div class="wrap grid items-center gap-8 py-10 sm:py-14 lg:grid-cols-[1fr_1.25fr] lg:gap-12">
         <div>
           <h1 id="titulek" class="text-[2.5rem] font-bold leading-[1.05] tracking-[-0.01em] sm:text-[3.6rem]">Oční klinika Videre</h1>
           <p class="mt-5 max-w-[34rem] text-[1.15rem] text-muted">
@@ -107,7 +107,7 @@ const routes = [
           sizes="100vw lg:560px"
           format="webp"
           preload
-          class="aspect-[3/2] w-full rounded-panel object-cover lg:aspect-[4/5]"
+          class="aspect-[3/2] w-full rounded-panel object-cover"
         />
       </div>
     </section>
@@ -131,7 +131,7 @@ const routes = [
             class="group flex items-start gap-4 py-5 transition-colors duration-150 sm:items-center"
           >
             <span class="icon-chip"><component :is="item.icon" class="h-5 w-5" aria-hidden="true" /></span>
-            <span class="grid min-w-0 flex-1 gap-1 sm:grid-cols-[15rem_1fr] sm:items-baseline sm:gap-6">
+            <span class="grid min-w-0 flex-1 gap-1 sm:grid-cols-[18rem_1fr] sm:items-baseline sm:gap-6">
               <span class="text-[1.1rem] font-semibold group-hover:text-accent">{{ item.title }}</span>
               <span class="text-muted">{{ item.text }}</span>
             </span>

@@ -93,6 +93,17 @@ const doctors: Doctor[] = [
 ]
 
 const failed = ref<string[]>([])
+const rows = (d: Doctor) =>
+  [
+    { label: 'Vzdělání', lines: d.education },
+    { label: 'Praxe', lines: d.experience },
+    { label: 'Členství', lines: d.memberships },
+    { label: 'Jazyky', lines: d.languages ? [d.languages] : [] },
+  ].filter(r => r.lines.length)
+const yearOf = (line: string) => {
+  const m = line.match(/^(\d{4}): (.+)$/)
+  return m ? { year: m[1], text: m[2] } : null
+}
 const slug = (name: string) =>
   name
     .normalize('NFD')
@@ -137,54 +148,56 @@ useHead({
       <p>Pět očních lékařů, jejich vzdělání, praxe a jazyky.</p>
     </PageIntro>
 
-    <div class="wrap">
+    <div class="wrap grid gap-6">
       <article
         v-for="doctor in doctors"
         :key="doctor.name"
-        class="grid gap-5 border-t border-line py-8 last:border-b sm:grid-cols-[10rem_1fr] sm:gap-8"
+        class="panel grid gap-6 p-5 sm:grid-cols-[11rem_1fr] sm:gap-8 sm:p-8"
         :id="slug(doctor.name)"
         :aria-labelledby="`lekar-${initials(doctor.name)}`"
       >
-        <div class="w-32 sm:w-40">
+        <div class="flex items-center gap-4 sm:block">
           <NuxtImg
             v-if="doctor.image && !failed.includes(doctor.name)"
             :src="doctor.image"
             :alt="`Portrét: ${doctor.name}`"
-            width="320"
-            height="400"
-            class="aspect-[4/5] w-full rounded-panel border border-line bg-tint object-cover"
+            width="352"
+            height="440"
+            class="aspect-[4/5] w-24 flex-none rounded-control bg-tint object-cover sm:w-full"
             loading="lazy"
             @error="failed.push(doctor.name)"
           />
           <div
             v-else
-            class="flex aspect-[4/5] w-full items-center justify-center rounded-panel border border-line bg-tint text-[2rem] font-semibold text-accent"
+            class="flex aspect-[4/5] w-24 flex-none items-center justify-center rounded-control bg-tint text-[2rem] font-bold text-accent sm:w-full"
             aria-hidden="true"
           >
             {{ initials(doctor.name) }}
           </div>
+          <div class="sm:hidden">
+            <h2 class="text-[1.4rem] font-bold leading-tight">{{ doctor.name }}</h2>
+            <p class="text-muted">oční lékař</p>
+          </div>
         </div>
 
-        <div>
-          <h2 :id="`lekar-${initials(doctor.name)}`" class="text-[1.6rem] font-bold">{{ doctor.name }}</h2>
-          <p class="text-muted">oční lékař</p>
+        <div class="min-w-0">
+          <h2 :id="`lekar-${initials(doctor.name)}`" class="hidden text-[1.7rem] font-bold leading-tight sm:block">{{ doctor.name }}</h2>
+          <p class="hidden text-muted sm:block">oční lékař</p>
 
-          <dl class="mt-4 grid gap-x-8 gap-y-4 md:grid-cols-2">
-            <div v-if="doctor.education.length">
-              <dt class="text-[0.9rem] font-medium text-muted">Vzdělání</dt>
-              <dd><ul class="mt-1 space-y-1"><li v-for="line in doctor.education" :key="line">{{ line }}</li></ul></dd>
-            </div>
-            <div v-if="doctor.experience.length">
-              <dt class="text-[0.9rem] font-medium text-muted">Praxe</dt>
-              <dd><ul class="mt-1 space-y-1"><li v-for="line in doctor.experience" :key="line">{{ line }}</li></ul></dd>
-            </div>
-            <div v-if="doctor.memberships.length">
-              <dt class="text-[0.9rem] font-medium text-muted">Členství</dt>
-              <dd><ul class="mt-1 space-y-1"><li v-for="line in doctor.memberships" :key="line">{{ line }}</li></ul></dd>
-            </div>
-            <div v-if="doctor.languages">
-              <dt class="text-[0.9rem] font-medium text-muted">Jazyky</dt>
-              <dd class="mt-1">{{ doctor.languages }}</dd>
+          <dl class="divide-y divide-line sm:mt-5">
+            <div v-for="row in rows(doctor)" :key="row.label" class="grid gap-1 py-4 first:pt-0 last:pb-0 sm:grid-cols-[7rem_1fr] sm:gap-6">
+              <dt class="font-semibold text-accent">{{ row.label }}</dt>
+              <dd>
+                <ul class="space-y-2">
+                  <li v-for="line in row.lines" :key="line" class="leading-snug">
+                    <template v-if="yearOf(line)">
+                      <span class="num font-semibold">{{ yearOf(line)!.year }}</span>
+                      <span class="text-muted"> · </span>{{ yearOf(line)!.text }}
+                    </template>
+                    <template v-else>{{ line }}</template>
+                  </li>
+                </ul>
+              </dd>
             </div>
           </dl>
         </div>
