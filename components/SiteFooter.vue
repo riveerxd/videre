@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { MapPin, Phone } from 'lucide-vue-next'
 import { company, insurers, offices, telHref } from '~/lib/clinic'
 
 const year = new Date().getFullYear()
@@ -21,8 +22,13 @@ const year = new Date().getFullYear()
           <h2 class="font-medium">
             <NuxtLink :to="`/ordinace/${office.slug}`" class="inline-flex min-h-[44px] min-w-[44px] items-center hover:text-accent hover:underline">{{ office.name }}</NuxtLink>
           </h2>
-          <p class="mt-1 text-[0.9rem] text-muted">{{ office.street }}<br>{{ office.zip }} {{ office.city }}</p>
-          <a :href="telHref(office.phone)" class="num link mt-2 inline-flex min-h-[44px] items-center">{{ office.phone }}</a>
+          <p class="mt-1 flex items-start justify-center gap-2 text-[0.9rem] text-muted sm:justify-start">
+            <MapPin class="mt-[0.2em] h-4 w-4 flex-none text-accent" aria-hidden="true" />
+            <span class="text-left">{{ office.street }}<br>{{ office.zip }} {{ office.city }}</span>
+          </p>
+          <a :href="telHref(office.phone)" class="num link mt-2 inline-flex min-h-[44px] items-center gap-2">
+            <Phone class="h-4 w-4 flex-none" aria-hidden="true" />{{ office.phone }}
+          </a>
         </div>
 
         <div>
