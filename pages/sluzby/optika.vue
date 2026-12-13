@@ -105,7 +105,7 @@ const steps = [
         <div class="panel p-5 sm:p-6 lg:sticky lg:top-24">
           <h2 class="text-[1.15rem] font-semibold">Kde optiku najdete</h2>
           <p class="mt-2">
-            <NuxtLink :to="`/ordinace/${office.slug}`" class="link">{{ office.name }}</NuxtLink><br>
+            <NuxtLink :to="`/ordinace/${office.slug}`" class="link inline-flex min-h-[44px] items-center">{{ office.name }}</NuxtLink><br>
             {{ office.street }}, {{ office.zip }} {{ office.city }}
           </p>
           <a :href="telHref(office.phone)" class="btn-primary num mt-4 w-full">Zavolat {{ office.phone }}</a>

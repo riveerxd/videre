@@ -110,11 +110,11 @@ const technologies = [
         <div class="panel space-y-4 p-5 lg:sticky lg:top-24">
           <p class="font-medium">Další služby</p>
           <p>
-            <NuxtLink to="/sluzby/optika" class="link">Optika</NuxtLink><br>
+            <NuxtLink to="/sluzby/optika" class="link inline-flex min-h-[44px] items-center">Optika</NuxtLink><br>
             <span class="text-[0.95rem] text-muted">Brýle vyberete v čekárně ordinace v Poliklinice Zárubova.</span>
           </p>
           <p>
-            <NuxtLink to="/sluzby/esteticka-medicina" class="link">Estetická medicína</NuxtLink><br>
+            <NuxtLink to="/sluzby/esteticka-medicina" class="link inline-flex min-h-[44px] items-center">Estetická medicína</NuxtLink><br>
             <span class="text-[0.95rem] text-muted">Plastika víček, Botox, výplně, mezoterapie.</span>
           </p>
           <NuxtLink to="/#ordinace" class="btn-secondary w-full">Telefony a ordinační hodiny</NuxtLink>
