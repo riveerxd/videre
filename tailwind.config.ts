@@ -11,7 +11,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Lexend Variable', 'Lexend', 'system-ui', 'sans-serif'],
+        sans: ['Lexend Variable', 'Lexend Fallback', 'system-ui', 'sans-serif'],
       },
       colors: {
         brand: 'var(--brand)',
