@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Mail, MapPin, Phone } from 'lucide-vue-next'
-import { mapyCzUrl, telHref, type Office } from '~/lib/clinic'
+import { doctorAnchor, mapyCzUrl, telHref, type Office } from '~/lib/clinic'
 import { zarubovaGallery } from '~/lib/gallery'
 
 const props = defineProps<{ office: Office }>()
@@ -65,6 +65,10 @@ const mapSrc = computed(
           loading="eager"
           fetchpriority="high"
         />
+        <p v-if="office.doctors.length" class="mt-4 max-w-[40rem]">
+          Ordinují zde
+          <template v-for="(name, i) in office.doctors" :key="name"><NuxtLink :to="`/nas-tym/#${doctorAnchor(name)}`" class="link">{{ name }}</NuxtLink>{{ i < office.doctors.length - 2 ? ', ' : i === office.doctors.length - 2 ? ' a ' : '.' }}</template>
+        </p>
         <p v-if="office.note" class="mt-4 max-w-[40rem]">{{ office.note }}</p>
         <div class="mt-4 max-w-[40rem] space-y-3">
           <p>

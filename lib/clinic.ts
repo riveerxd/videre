@@ -18,6 +18,7 @@ export interface Office {
   // index 0 is Sunday, as in Date.getDay()
   hours: Range[][]
   note?: string
+  doctors: string[]
 }
 
 export const dayNames = ['Neděle', 'Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota']
@@ -48,6 +49,7 @@ export const offices: Office[] = [
       [],
     ],
     note: 'V čekárně je oční optika. OCT sítnice zde mají pojištěnci VZP (111) a RBP (213) zdarma.',
+    doctors: ['MUDr. Irena Svobodová', 'MUDr. Samer Al Marei'],
   },
   {
     slug: 'cumpelikova',
@@ -72,6 +74,8 @@ export const offices: Office[] = [
       [['8:00', '13:00']],
       [],
     ],
+    note: 'V Poliklinice Čumpelíkova sídlí i další ambulance, které nejsou součástí oční ordinace Videre. Jejich ordinační hodiny zjistíte přímo u nich.',
+    doctors: [],
   },
 ]
 
@@ -123,3 +127,11 @@ export const insurers = [
   { src: '/rbp.png', alt: 'RBP, zdravotní pojišťovna (213)' },
   { src: '/pvzp.webp', alt: 'Pojišťovna VZP' },
 ]
+
+export const doctorAnchor = (name: string) =>
+  name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/^mudr\.\s*/, '')
+    .replace(/[^a-z]+/g, '-')

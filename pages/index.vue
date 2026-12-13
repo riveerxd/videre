@@ -106,7 +106,8 @@ const routes = [
           height="800"
           sizes="100vw lg:560px"
           format="webp"
-          preload
+          :preload="{ fetchPriority: 'high' }"
+          fetchpriority="high"
           class="aspect-[3/2] w-full rounded-panel object-cover"
         />
       </div>
@@ -140,5 +141,9 @@ const routes = [
         </li>
       </ul>
     </section>
+
+    <div class="wrap mt-16 sm:mt-20">
+      <FaqList :ids="['novi-pacienti', 'ridicsky-prukaz', 'oct', 'blefaroplastika', 'al-marei', 'jazyky']" />
+    </div>
   </div>
 </template>

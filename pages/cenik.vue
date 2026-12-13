@@ -83,5 +83,9 @@ useHead({
         </div>
       </aside>
     </div>
+
+    <div class="wrap mt-16">
+      <FaqList :ids="['ridicsky-prukaz', 'oct', 'botox', 'blefaroplastika']" title="Dotazy k cenám" />
+    </div>
   </div>
 </template>

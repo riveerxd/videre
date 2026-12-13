@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { doctorAnchor, officeBySlug } from '~/lib/clinic'
 const { addBreadcrumbSchema } = useStructuredData()
 const description =
   'Oční lékaři kliniky Videre: MUDr. Samer Al Marei, MUDr. Irena Svobodová, MUDr. Ingrid Pavlová, MUDr. Ahmed Sayed Ahmed a MUDr. Ivana Divišová.'
@@ -27,11 +28,13 @@ interface Doctor {
   languageCodes?: string[]
   experience: string[]
   memberships: string[]
+  office?: 'zarubova' | 'cumpelikova'
 }
 
 const doctors: Doctor[] = [
   {
     name: 'MUDr. Samer Al Marei',
+    office: 'zarubova',
     image: '/almarei.jpeg',
     education: [
       '2008: promoce na Lékařské fakultě Masarykovy univerzity',
@@ -45,6 +48,7 @@ const doctors: Doctor[] = [
   },
   {
     name: 'MUDr. Irena Svobodová',
+    office: 'zarubova',
     image: '/svobodova.jpeg',
     education: [
       'Lékařská fakulta Univerzity Karlovy v Hradci Králové, všeobecné lékařství',
@@ -104,13 +108,7 @@ const yearOf = (line: string) => {
   const m = line.match(/^(\d{4}): (.+)$/)
   return m ? { year: m[1], text: m[2] } : null
 }
-const slug = (name: string) =>
-  name
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/^mudr\.\s*/, '')
-    .replace(/[^a-z]+/g, '-')
+const slug = doctorAnchor
 const initials = (name: string) =>
   name
     .replace(/^MUDr\.\s*/, '')
@@ -130,11 +128,14 @@ useHead({
         name: 'Oční lékaři, Oční klinika Videre',
         mainEntity: doctors.map(d => ({
           '@type': 'Physician',
+          '@id': `https://www.videre.cz/nas-tym/#${slug(d.name)}`,
           name: d.name,
+          url: `https://www.videre.cz/nas-tym/#${slug(d.name)}`,
           ...(d.image ? { image: `https://www.videre.cz${d.image}` } : {}),
           medicalSpecialty: 'Ophthalmology',
           ...(d.languageCodes ? { knowsLanguage: d.languageCodes } : {}),
           memberOf: { '@type': 'MedicalOrganization', name: 'Oční klinika Videre', url: 'https://www.videre.cz/' },
+          ...(d.office ? { location: { '@type': 'MedicalClinic', '@id': `https://www.videre.cz/ordinace/${d.office}/`, name: officeBySlug(d.office).name } } : {}),
         })),
       }),
     },
@@ -177,12 +178,14 @@ useHead({
           <div class="sm:hidden">
             <h2 class="text-[1.4rem] font-bold leading-tight">{{ doctor.name }}</h2>
             <p class="text-muted">oční lékař</p>
+            <OfficeLink v-if="doctor.office" :slug="doctor.office" />
           </div>
         </div>
 
         <div class="min-w-0">
           <h2 :id="`lekar-${initials(doctor.name)}`" class="hidden text-[1.7rem] font-bold leading-tight sm:block">{{ doctor.name }}</h2>
           <p class="hidden text-muted sm:block">oční lékař</p>
+          <OfficeLink v-if="doctor.office" :slug="doctor.office" class="hidden sm:inline-flex" />
 
           <dl class="divide-y divide-line sm:mt-5">
             <div v-for="row in rows(doctor)" :key="row.label" class="grid gap-1 py-4 first:pt-0 last:pb-0 sm:grid-cols-[7rem_1fr] sm:gap-6">

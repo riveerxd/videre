@@ -85,7 +85,7 @@ onBeforeUnmount(() => {
     >Přejít na obsah</a>
 
     <div class="wrap flex h-[4.5rem] items-center justify-between gap-4">
-      <NuxtLink to="/" class="flex min-h-[48px] items-center gap-3" aria-label="Oční klinika Videre, úvodní stránka">
+      <NuxtLink to="/" class="flex min-h-[48px] items-center gap-3">
         <NuxtImg src="/logo.png" alt="" width="80" height="54" class="h-9 w-auto" format="webp" loading="eager" />
         <span class="leading-tight">
           <span class="block text-[1.15rem] font-semibold">Videre</span>

@@ -11,7 +11,7 @@ export default defineNuxtConfig({
 
   modules: ['@nuxtjs/sitemap', '@nuxt/image', 'nuxt-og-image'],
 
-  css: ['~/assets/css/app.css'],
+  css: ['@fontsource-variable/lexend', '~/assets/css/app.css'],
 
   postcss: {
     plugins: {
@@ -33,12 +33,6 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
         { rel: 'manifest', href: '/site.webmanifest' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap'
-        }
       ],
       meta: [
         { name: 'format-detection', content: 'telephone=no' },
@@ -100,7 +94,7 @@ export default defineNuxtConfig({
       crawlLinks: true,
       routes: [
         '/', '/sluzby/', '/sluzby/esteticka-medicina/', '/sluzby/optika/', '/ordinace/zarubova/', '/ordinace/cumpelikova/', '/cenik/', '/nas-tym/', '/partneri/',
-        '/kontaktujte-nas/', '/team-member/poliklinika-cumpelikova/', '/team-member/poliklinika-zarubova-2/',
+        '/kontaktujte-nas/', '/team-member/poliklinika-cumpelikova/', '/team-member/poliklinika-zarubova-2/', '/llms.txt',
         // Gallery lightbox images: client-rendered, so crawling cannot find them
         // and the static host has no resizer to make them on demand.
         ...clientOnlyImageRoutes(zarubovaGallery)
