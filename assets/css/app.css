@@ -23,6 +23,7 @@
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   }
+    --ink-rgb: 16 29 33;
 
   html {
     font-size: 100%;

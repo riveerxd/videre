@@ -26,7 +26,7 @@ export default {
         },
         page: 'var(--page)',
         surface: 'var(--surface)',
-        ink: 'var(--ink)',
+        ink: 'rgb(var(--ink-rgb) / <alpha-value>)',
         muted: {
           DEFAULT: 'var(--muted)',
           foreground: 'var(--muted)',
@@ -35,7 +35,7 @@ export default {
         danger: 'var(--danger)',
         // names the sheet component from shadcn still uses
         background: 'var(--surface)',
-        foreground: 'var(--ink)',
+        foreground: 'rgb(var(--ink-rgb) / <alpha-value>)',
         border: 'var(--line)',
         ring: 'var(--accent)',
         primary: {
@@ -44,7 +44,7 @@ export default {
         },
         secondary: {
           DEFAULT: 'var(--tint)',
-          foreground: 'var(--ink)',
+          foreground: 'rgb(var(--ink-rgb) / <alpha-value>)',
         },
       },
       borderRadius: {
