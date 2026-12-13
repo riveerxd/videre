@@ -140,14 +140,17 @@ const services = {
           </div>
         </NuxtLink>
 
-        <NuxtLink :to="services.optics.href" class="tile group border-tint-strong bg-tint p-5 sm:p-6 lg:col-span-3">
-          <span class="flex items-start gap-3">
+        <NuxtLink :to="services.optics.href" class="tile group border-tint-strong bg-tint sm:flex-row lg:col-span-3">
+          <div class="overflow-hidden sm:w-[42%] sm:flex-none">
+            <NuxtImg src="/gallery/zarubova/cekarna.webp" alt="Čekárna ordinace v Poliklinice Zárubova, kde je i optika" width="750" height="1000" sizes="100vw sm:300px" format="webp" loading="lazy" class="aspect-[4/3] h-full w-full object-cover sm:aspect-auto" />
+          </div>
+          <div class="flex flex-1 items-start gap-3 p-5 sm:p-6">
             <span class="flex-1">
               <span class="tile-title">{{ services.optics.title }}</span>
               <span class="mt-1 block text-muted">{{ services.optics.text }}</span>
             </span>
             <ChevronRight class="tile-arrow" aria-hidden="true" />
-          </span>
+          </div>
         </NuxtLink>
 
         <NuxtLink :to="services.aesthetic.href" class="tile group sm:flex-row-reverse lg:col-span-3">
