@@ -1,72 +1,105 @@
 <script setup lang="ts">
+import { company, offices } from '~/lib/clinic'
+
 const { addWebsiteSchema, addMedicalOrganizationSchema } = useStructuredData()
 
-// Dynamic canonical URL
-useHead({
-  link: [
-    { rel: 'canonical', href: 'https://videre.cz' }
-  ]
-})
+const description =
+  'Oční lékaři pro děti i dospělé v poliklinikách Zárubova (Praha 4, Krč) a Čumpelíkova (Praha 8, Kobylisy). Vyšetření očí i na řidičský průkaz, brýle, OCT a blefaroplastika.'
 
-// Enhanced SEO Meta tags for eye clinic
+
 useSeoMeta({
-  title: 'Oční klinika Videre Praha - Komplexní péče o Váš zrak | Dvě ordinace v Praze',
-  description: 'Oční klinika Videre nabízí komplexní oční vyšetření, diagnostiku očních onemocnění, estetickou medicínu a optiku. Dvě moderní ordinace v Praze 4 a Praze 8 s nejnovějšími technologiemi. Zkušení oftalmologové, individuální přístup.',
-  ogTitle: 'Oční klinika Videre Praha - Komplexní péče o Váš zrak',
-  ogDescription: 'Komplexní oční vyšetření, diagnostika, estetická medicína a optika. Zkušený tým oftalmologů v Praze 4 a Praze 8. Objednejte se telefonicky.',
-  ogImage: 'https://videre.cz/heroimage.webp',
-  ogUrl: 'https://videre.cz',
+  title: 'Oční klinika Videre | Oční lékař Praha 4 a Praha 8',
+  description,
+  ogTitle: 'Oční klinika Videre | Oční lékař Praha 4 a Praha 8',
+  ogDescription: description,
+  ogImage: 'https://www.videre.cz/heroimage.webp',
   ogLocale: 'cs_CZ',
   twitterCard: 'summary_large_image',
-  twitterTitle: 'Oční klinika Videre Praha - Komplexní péče o Váš zrak',
-  twitterDescription: 'Komplexní oční vyšetření, diagnostika a estetická medicína v Praze. Dvě moderní ordinace.'
 })
 
-// Structured data for SEO
 addWebsiteSchema({
   name: 'Oční klinika Videre',
-  url: 'https://videre.cz',
-  description: 'Moderní oční klinika v Praze nabízející komplexní péči o oči, diagnostiku očních onemocnění, estetickou medicínu a oční optiku s využitím nejnovějších technologií.'
+  url: 'https://www.videre.cz/',
+  description,
 })
 
-// Define OG Image
-defineOgImageComponent('OgImageCustom', {
-  title: 'Oční klinika Videre',
-  description: 'Komplexní péče o Vaše oči s využitím nejnovějších technologií'
-})
-
-// Comprehensive Medical Organization schema with both locations
 addMedicalOrganizationSchema({
   name: 'Oční klinika Videre',
-  url: 'https://videre.cz',
-  logo: 'https://videre.cz/logo.png',
-  description: 'Oční klinika Videre poskytuje komplexní oftalmologické služby ve dvou moderních ordinacích v Praze. Nabízíme oční vyšetření, diagnostiku a léčbu očních onemocnění, estetickou medicínu a oční optiku.',
-  telephone: '+420603141490',
-  email: 'ocnicumpelikova@email.cz',
-  locations: [
-    {
-      name: 'Oční klinika Videre - Poliklinika Zárubova',
-      address: 'Zárubova 498/31',
-      locality: 'Praha 4',
-      postalCode: '142 00'
-    },
-    {
-      name: 'Oční klinika Videre - Poliklinika Čumpelíkova',
-      address: 'Čumpelíkova 2',
-      locality: 'Praha 8',
-      postalCode: '182 00'
-    }
-  ]
+  url: 'https://www.videre.cz/',
+  logo: 'https://www.videre.cz/logo.png',
+  description,
+  telephone: offices[1].phone.replace(/\s/g, ''),
+  email: offices[1].email,
+  sameAs: [company.instagram, company.facebook],
+  locations: offices.map(o => ({
+    url: `https://www.videre.cz/ordinace/${o.slug}/`,
+    name: `Oční klinika Videre, ${o.name}`,
+    address: o.street,
+    locality: o.city,
+    postalCode: o.zip,
+  })),
 })
+
+const routes = [
+  {
+    title: 'Oční vyšetření a diagnostika',
+    href: '/sluzby',
+    text: 'Děti i dospělí, předpis brýlí a kontaktních čoček, zelený a šedý zákal, sítnice. Vyšetření pro pojištěnce hradí pojišťovna.',
+  },
+  {
+    title: 'Vyšetření na řidičský a zbrojní průkaz',
+    href: '/cenik',
+    text: 'Vyšetření na řidičský průkaz 800 Kč, na zbrojní průkaz 1 500 Kč.',
+  },
+  {
+    title: 'OCT vyšetření sítnice',
+    href: '/cenik',
+    text: '700 Kč za obě oči. Pojištěnci VZP (111) a RBP (213) ho mají v Poliklinice Zárubova zdarma.',
+  },
+  {
+    title: 'Optika',
+    href: '/sluzby/optika',
+    text: 'Přímo v čekárně naší ordinace v Poliklinice Zárubova. Kompletní brýle od 218 Kč po odečtení příspěvku pojišťovny.',
+  },
+  {
+    title: 'Estetická medicína',
+    href: '/sluzby/esteticka-medicina',
+    text: 'Plastická operace víček (blefaroplastika) 17 000 Kč, Botox od 3 000 Kč, výplně kyselinou hyaluronovou a mezoterapie.',
+  },
+]
 </script>
 
 <template>
-  <main class="min-h-screen">
-    <Hero />
-    <Locations />
-    <News />
-    <ServicesOverview />
-    <Testimonials />
-    <!-- Future sections will go here -->
-  </main>
+  <div>
+    <section id="ordinace" class="wrap pt-10 sm:pt-14" aria-labelledby="titulek">
+      <h1 id="titulek" class="text-[2.1rem] font-semibold leading-tight sm:text-[2.8rem]">Oční klinika Videre</h1>
+      <p class="mt-3 max-w-[40rem] text-[1.1rem] text-muted">
+        Oční lékaři pro děti i dospělé v Praze 4 (Krč) a v Praze 8 (Kobylisy). Vyšetření, brýle a estetické zákroky na víčkách. Objednáváme po telefonu.
+      </p>
+
+      <div class="mt-6">
+        <NewsList />
+      </div>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <OfficePlate v-for="office in offices" :key="office.slug" :office="office" />
+      </div>
+    </section>
+
+    <section class="wrap mt-16 sm:mt-20" aria-labelledby="co-resime">
+      <h2 id="co-resime" class="text-[1.6rem] font-semibold">S čím k nám můžete přijít</h2>
+      <ul class="mt-5 divide-y divide-line border-y border-line">
+        <li v-for="item in routes" :key="item.title">
+          <NuxtLink
+            :to="item.href"
+            class="group grid gap-1 py-5 transition-colors duration-150 sm:grid-cols-[16rem_1fr_auto] sm:items-baseline sm:gap-6"
+          >
+            <span class="text-[1.1rem] font-medium group-hover:text-accent group-hover:underline">{{ item.title }}</span>
+            <span class="text-muted">{{ item.text }}</span>
+            <span class="hidden text-accent sm:inline" aria-hidden="true">Více</span>
+          </NuxtLink>
+        </li>
+      </ul>
+    </section>
+  </div>
 </template>

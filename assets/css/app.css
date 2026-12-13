@@ -2,74 +2,93 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Design tokens, reasons in DESIGN.md */
 @layer base {
   :root {
-    /* Main color palette - Deep Teal & Clean White */
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
-    
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --brand: #02b4d6;
+    --accent: #00677e;
+    --accent-strong: #005164;
+    --tint: #ebf8fc;
+    --tint-strong: #d6f1f9;
+    --page: #f5f8f9;
+    --surface: #ffffff;
+    --ink: #101d21;
+    --muted: #49585d;
+    --line: #d8dfe1;
+    --danger: #b42318;
 
-    /* Primary: Deep Teal #0F766E */
-    --primary: 175 77% 26%;
-    --primary-foreground: 210 40% 98%;
+    --radius-control: 6px;
+    --radius-panel: 10px;
 
-    /* Secondary: Soft Slate #F1F5F9 */
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222 47% 11%;
-
-    /* Muted: Cool Gray */
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215 16% 47%;
-
-    /* Accent: Warm Amber/Gold for highlights */
-    --accent: 38 92% 50%;
-    --accent-foreground: 222 47% 11%;
-
-    /* Destructive */
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    /* Borders and inputs */
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 175 77% 26%;
-
-    --radius: 0.75rem;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   }
-}
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground font-sans;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-  }
-}
-
-/* Performance: Disable expensive blur effects on mobile devices */
-@layer utilities {
-  @media (max-width: 767px) {
-    .blur-\[100px\],
-    .blur-\[120px\] {
-      filter: none !important;
-      opacity: 0.3;
-    }
-  }
-}
-
-@layer base {
-  /* Fixed 80px navbar would otherwise cover whatever an in-page anchor lands on. */
   html {
-    scroll-padding-top: 5rem;
+    font-size: 112.5%;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* keeps long words and tables inside the column at large text sizes */
+  .grid > *,
+  .flex > * {
+    min-width: 0;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--tint-strong);
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .link {
+    @apply font-medium text-accent underline decoration-1 underline-offset-[3px] transition-colors duration-150 hover:text-accent-strong hover:decoration-2;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-control px-5 font-medium transition-colors duration-150;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent-strong active:bg-ink;
+  }
+
+  .btn-secondary {
+    @apply btn border border-line bg-surface text-ink hover:border-accent hover:text-accent active:bg-tint;
+  }
+
+  .panel {
+    @apply rounded-panel border border-line bg-surface;
+  }
+
+  .prose-clinic p + p {
+    @apply mt-4;
   }
 }
 

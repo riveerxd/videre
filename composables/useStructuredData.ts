@@ -200,7 +200,7 @@ export const useStructuredData = () => {
             provider: {
               '@type': 'MedicalClinic',
               name: data.provider,
-              url: 'https://videre.cz'
+              url: 'https://www.videre.cz/'
             },
             areaServed: {
               '@type': 'City',
@@ -241,7 +241,9 @@ export const useStructuredData = () => {
     description: string
     telephone: string
     email: string
+    sameAs?: string[]
     locations: Array<{
+      url?: string
       name: string
       address: string
       locality: string
@@ -262,6 +264,7 @@ export const useStructuredData = () => {
             description: data.description,
             telephone: data.telephone,
             email: data.email,
+            ...(data.sameAs ? { sameAs: data.sameAs } : {}),
             medicalSpecialty: 'Ophthalmology',
             availableService: [
               {
@@ -282,6 +285,7 @@ export const useStructuredData = () => {
             ],
             location: data.locations.map(loc => ({
               '@type': 'MedicalClinic',
+              ...(loc.url ? { '@id': loc.url, url: loc.url } : {}),
               name: loc.name,
               address: {
                 '@type': 'PostalAddress',
