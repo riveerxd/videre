@@ -75,14 +75,14 @@ const technologies = [
     <div class="wrap grid gap-12 lg:grid-cols-[1fr_20rem]">
       <div class="space-y-14">
         <section aria-labelledby="provadime">
-          <h2 id="provadime" class="text-[1.5rem] font-semibold">Co provádíme</h2>
+          <h2 id="provadime" class="text-[1.6rem] font-bold">Co provádíme</h2>
           <ul class="mt-4 divide-y divide-line border-y border-line">
             <li v-for="item in services" :key="item" class="py-3">{{ item }}</li>
           </ul>
         </section>
 
         <section aria-labelledby="prohlidky">
-          <h2 id="prohlidky" class="text-[1.5rem] font-semibold">Jak často na prohlídku</h2>
+          <h2 id="prohlidky" class="text-[1.6rem] font-bold">Jak často na prohlídku</h2>
           <div class="prose-clinic mt-3 max-w-[40rem]">
             <p>
               Doporučujeme oční vyšetření jednou ročně. Děti, senioři, diabetici a pacienti s očním onemocněním chodí častěji,
@@ -96,7 +96,7 @@ const technologies = [
         </section>
 
         <section aria-labelledby="pristroje">
-          <h2 id="pristroje" class="text-[1.5rem] font-semibold">Přístroje, se kterými pracujeme</h2>
+          <h2 id="pristroje" class="text-[1.6rem] font-bold">Přístroje, se kterými pracujeme</h2>
           <dl class="mt-4 divide-y divide-line border-y border-line">
             <div v-for="tech in technologies" :key="tech.name" class="grid gap-1 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
               <dt class="font-medium">{{ tech.name }}</dt>

@@ -60,7 +60,7 @@ useHead({
 
         <section aria-labelledby="estetika" class="space-y-8">
           <div>
-            <h2 id="estetika" class="text-[1.5rem] font-semibold">Estetická medicína</h2>
+            <h2 id="estetika" class="text-[1.6rem] font-bold">Estetická medicína</h2>
             <p class="mt-1 text-muted">
               Co který zákrok obnáší, popisujeme na stránce
               <NuxtLink to="/sluzby/esteticka-medicina" class="link">estetická medicína</NuxtLink>.

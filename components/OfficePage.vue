@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Mail, MapPin, Phone } from 'lucide-vue-next'
 import { mapyCzUrl, telHref, type Office } from '~/lib/clinic'
 import { zarubovaGallery } from '~/lib/gallery'
 
@@ -80,14 +81,18 @@ const mapSrc = computed(
           <div class="mt-3"><OfficeHours :office="office" /></div>
 
           <h2 class="mt-6 text-[1.15rem] font-semibold">Kontakt</h2>
-          <a :href="telHref(office.phone)" class="btn-primary num mt-3 w-full text-[1.1rem]">Zavolat {{ office.phone }}</a>
-          <p class="mt-3 text-[0.95rem]">
-            E-mail <a :href="`mailto:${office.email}`" class="link break-all">{{ office.email }}</a>
+          <a :href="telHref(office.phone)" class="btn-primary num mt-3 w-full text-[1.1rem]"><Phone class="h-5 w-5" aria-hidden="true" />Zavolat {{ office.phone }}</a>
+          <p class="mt-4 flex items-center gap-3 text-[0.95rem]">
+            <span class="icon-chip"><Mail class="h-5 w-5" aria-hidden="true" /></span>
+            <a :href="`mailto:${office.email}`" class="link inline-flex min-h-[44px] items-center break-all">{{ office.email }}</a>
           </p>
-          <p class="mt-3 text-[0.95rem]">
-            {{ office.street }}, {{ office.zip }} {{ office.city }}<br>
-            <a :href="mapyCzUrl(office)" class="link inline-flex min-h-[44px] items-center" rel="noopener noreferrer">Otevřít v Mapy.cz</a>
-          </p>
+          <div class="mt-3 flex items-start gap-3 text-[0.95rem]">
+            <span class="icon-chip"><MapPin class="h-5 w-5" aria-hidden="true" /></span>
+            <p>
+              {{ office.street }}, {{ office.zip }} {{ office.city }}<br>
+              <a :href="mapyCzUrl(office)" class="link inline-flex min-h-[44px] items-center" rel="noopener noreferrer">Otevřít v Mapy.cz</a>
+            </p>
+          </div>
         </div>
       </aside>
     </div>
@@ -102,7 +107,7 @@ const mapSrc = computed(
     </div>
 
     <section class="wrap mt-14" aria-labelledby="mapa">
-      <h2 id="mapa" class="text-[1.4rem] font-semibold">Kde nás najdete</h2>
+      <h2 id="mapa" class="text-[1.6rem] font-bold">Kde nás najdete</h2>
       <p class="mt-1 text-muted">{{ office.street }}, {{ office.zip }} {{ office.city }}</p>
       <div class="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-panel border border-line bg-tint sm:aspect-[16/7]">
         <p class="absolute inset-0 flex items-center justify-center p-6 text-center text-muted">

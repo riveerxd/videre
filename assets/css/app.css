@@ -17,8 +17,8 @@
     --line: #d8dfe1;
     --danger: #b42318;
 
-    --radius-control: 6px;
-    --radius-panel: 10px;
+    --radius-control: 10px;
+    --radius-panel: 16px;
 
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
@@ -85,6 +85,11 @@
 
   .panel {
     @apply rounded-panel border border-line bg-surface;
+    box-shadow: 0 1px 2px rgb(16 29 33 / 0.04), 0 12px 32px -18px rgb(16 29 33 / 0.18);
+  }
+
+  .icon-chip {
+    @apply grid h-10 w-10 flex-none place-items-center rounded-control bg-tint text-accent;
   }
 
   .prose-clinic p + p {

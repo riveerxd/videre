@@ -78,7 +78,7 @@ const steps = [
         </section>
 
         <section aria-labelledby="postup">
-          <h2 id="postup" class="text-[1.5rem] font-semibold">Jak to probíhá</h2>
+          <h2 id="postup" class="text-[1.6rem] font-bold">Jak to probíhá</h2>
           <ol class="mt-4 divide-y divide-line border-y border-line">
             <li v-for="(step, index) in steps" :key="step.title" class="grid grid-cols-[2.5rem_1fr] gap-2 py-4">
               <span class="num text-[1.2rem] font-semibold text-accent" aria-hidden="true">{{ index + 1 }}.</span>
@@ -91,7 +91,7 @@ const steps = [
         </section>
 
         <section aria-labelledby="co-nabizime">
-          <h2 id="co-nabizime" class="text-[1.5rem] font-semibold">Co u nás máte</h2>
+          <h2 id="co-nabizime" class="text-[1.6rem] font-bold">Co u nás máte</h2>
           <dl class="mt-4 divide-y divide-line border-y border-line">
             <div v-for="fact in facts" :key="fact.title" class="grid gap-1 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
               <dt class="font-medium">{{ fact.title }}</dt>

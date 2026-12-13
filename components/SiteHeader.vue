@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Sheet, SheetContent, SheetTitle, SheetTrigger, SheetDescription } from '~/components/ui/sheet'
-import { ChevronDown, Menu } from 'lucide-vue-next'
+import { ChevronDown, Menu, Phone } from 'lucide-vue-next'
 
 interface NavLink {
   label: string
@@ -149,7 +149,7 @@ onBeforeUnmount(() => {
       </nav>
 
       <div class="flex items-center gap-2">
-        <NuxtLink to="/#ordinace" class="btn-secondary hidden sm:inline-flex">Objednat se</NuxtLink>
+        <NuxtLink to="/#ordinace" class="btn-primary hidden sm:inline-flex"><Phone class="h-4 w-4" aria-hidden="true" />Objednat se</NuxtLink>
 
         <Sheet v-model:open="mobileOpen">
           <SheetTrigger as-child>
@@ -187,7 +187,7 @@ onBeforeUnmount(() => {
                   >{{ item.label }}</NuxtLink>
                 </li>
               </ul>
-              <NuxtLink to="/#ordinace" class="btn-secondary mt-6 w-full">Objednat se</NuxtLink>
+              <NuxtLink to="/#ordinace" class="btn-primary mt-6 w-full"><Phone class="h-4 w-4" aria-hidden="true" />Objednat se</NuxtLink>
             </nav>
           </SheetContent>
         </Sheet>

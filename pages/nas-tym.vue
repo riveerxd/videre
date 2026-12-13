@@ -166,7 +166,7 @@ useHead({
         </div>
 
         <div>
-          <h2 :id="`lekar-${initials(doctor.name)}`" class="text-[1.4rem] font-semibold">{{ doctor.name }}</h2>
+          <h2 :id="`lekar-${initials(doctor.name)}`" class="text-[1.6rem] font-bold">{{ doctor.name }}</h2>
           <p class="text-muted">oční lékař</p>
 
           <dl class="mt-4 grid gap-x-8 gap-y-4 md:grid-cols-2">
