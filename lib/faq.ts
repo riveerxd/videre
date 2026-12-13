@@ -15,7 +15,7 @@ const priceOf = (groups: PriceGroup[], name: string) => {
   return item.price
 }
 
-const exam = (name: string) => priceOf([examPrices], name)
+export const exam = (name: string) => priceOf([examPrices], name)
 const aesthetic = (name: string) => priceOf([...aestheticPrices, eyelidPrices], name)
 const zarubova = officeBySlug('zarubova')
 const phones = offices.map(o => `${o.name} ${o.phone}`).join(', ')

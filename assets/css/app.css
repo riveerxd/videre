@@ -71,7 +71,7 @@
   }
 
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-control px-5 font-medium transition-colors duration-150;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-control px-5 font-medium transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.98];
   }
 
   .btn-primary {
@@ -91,8 +91,72 @@
     @apply grid h-10 w-10 flex-none place-items-center rounded-control bg-tint text-accent;
   }
 
+  .lift {
+    transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), color 150ms, background-color 150ms;
+  }
+
+  .lift:hover {
+    transform: translateY(-2px);
+  }
+
+  .lift:active {
+    transform: scale(0.99);
+  }
+
+  .tile {
+    @apply lift flex flex-col overflow-hidden rounded-panel border border-line bg-surface;
+  }
+
+  .tile:hover {
+    box-shadow: 0 18px 40px -24px rgb(0 81 100 / 0.45);
+  }
+
+  .tile-img {
+    transition: transform 500ms var(--ease-out);
+  }
+
+  .tile:hover .tile-img {
+    transform: scale(1.04);
+  }
+
+  .tile-title {
+    @apply block text-[1.2rem] font-bold leading-snug text-ink;
+  }
+
+  .tile-arrow {
+    @apply mt-1 h-5 w-5 flex-none text-accent transition-transform duration-200 group-hover:translate-x-1;
+  }
+
   .prose-clinic p + p {
     @apply mt-4;
+  }
+}
+
+/* entrance and scroll reveal, skipped when the user asks for less motion */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes settle {
+  from { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 700ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  .settle {
+    animation: settle 1400ms var(--ease-out) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
   }
 }
 

@@ -11,8 +11,8 @@ Every token has a reason tied to this clinic. Change the reason before the value
 | `--page`, `--surface` | `#F5F8F9`, white | White panels on a grey of the brand hue, so a panel separates from the page without a heavy shadow. |
 | `--ink`, `--muted` | `#101D21`, `#49585D` | Body text 17:1 and secondary text 7.4:1. Patients skew older and many come in because they see worse. |
 | Type | Lexend, root 18px | Lexend was made for reading fluency. 18px root because of the same patients. Tabular figures on hours and prices so columns line up. |
-| Radius | 6px controls, 10px panels | Small and constant. Rounded enough to feel calm, not enough to look like a phone app. |
+| Radius | 10px controls, 16px panels and tiles | One soft scale for the whole site. Rounded enough to feel calm, not enough to look like a phone app. |
 | Theme | Light only | The clinic's signs and print are white and cyan, and nobody books an eye exam at 2 am. |
-| Motion | 150ms colour changes, 200ms in and 150ms out for menus | Nothing fades in on scroll. Content is there when the page loads. |
+| Motion | 150ms colour changes, 200ms menus, hero text rises once on load, sections rise as they scroll in | The load and scroll motion only shows the reading order. It is CSS only, never hides the hero photo, and is off when the system asks for reduced motion. |
 
 The hero is the two door plates of the offices: name, address, today's hours and the phone number. Those are the first four things a patient looks for.
