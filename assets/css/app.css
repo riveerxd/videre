@@ -108,19 +108,15 @@
   }
 
   .tile {
-    @apply lift flex flex-col overflow-hidden rounded-panel border border-line bg-surface;
+    @apply flex flex-col overflow-hidden rounded-panel border border-line bg-surface;
+  }
+
+  .tile {
+    transition: box-shadow 200ms var(--ease-out);
   }
 
   .tile:hover {
     box-shadow: 0 18px 40px -24px rgb(0 81 100 / 0.45);
-  }
-
-  .tile-img {
-    transition: transform 500ms var(--ease-out);
-  }
-
-  .tile:hover .tile-img {
-    transform: scale(1.04);
   }
 
   .tile-title {
@@ -136,7 +132,7 @@
   }
 }
 
-/* entrance and scroll reveal, skipped when the user asks for less motion */
+/* hero entrance, skipped when the user asks for less motion */
 @keyframes rise {
   from { opacity: 0; transform: translateY(14px); }
 }
@@ -153,14 +149,6 @@
 
   .settle {
     animation: settle 1400ms var(--ease-out) both;
-  }
-
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
   }
 }
 

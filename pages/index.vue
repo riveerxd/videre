@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { company, offices, telHref } from '~/lib/clinic'
 import { exam } from '~/lib/faq'
-import { Car, ChevronRight, Eye, Glasses, Phone, ScanEye, Syringe } from 'lucide-vue-next'
+import { ChevronRight, Phone } from 'lucide-vue-next'
 
 const { addWebsiteSchema, addMedicalOrganizationSchema } = useStructuredData()
 
@@ -97,19 +97,18 @@ const services = {
         <NewsList />
       </div>
       <div class="mt-5 grid gap-6 md:grid-cols-2">
-        <OfficePlate v-for="office in offices" :key="office.slug" :office="office" heading-level="h3" class="reveal" />
+        <OfficePlate v-for="office in offices" :key="office.slug" :office="office" heading-level="h3" />
       </div>
     </section>
 
     <section class="wrap mt-16 sm:mt-24" aria-labelledby="co-resime">
       <h2 id="co-resime" class="text-[1.8rem] font-bold">S čím k nám můžete přijít</h2>
       <div class="mt-6 grid gap-5 lg:grid-cols-6">
-        <NuxtLink :to="services.exam.href" class="tile reveal group lg:col-span-3 lg:row-span-2">
+        <NuxtLink :to="services.exam.href" class="tile group lg:col-span-3 lg:row-span-2">
           <div class="overflow-hidden">
-            <NuxtImg src="/gallery/zarubova/diagnostika.webp" alt="Přístroj na měření dioptrií v ordinaci v Poliklinice Zárubova" width="750" height="1000" sizes="100vw lg:560px" format="webp" loading="lazy" class="tile-img aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-[26rem]" />
+            <NuxtImg src="/gallery/zarubova/diagnostika.webp" alt="Přístroj na měření dioptrií v ordinaci v Poliklinice Zárubova" width="750" height="1000" sizes="100vw lg:560px" format="webp" loading="lazy" class="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-[26rem]" />
           </div>
           <div class="flex flex-1 items-start gap-3 p-5 sm:p-6">
-            <span class="icon-chip"><Eye class="h-5 w-5" aria-hidden="true" /></span>
             <span class="flex-1">
               <span class="tile-title">{{ services.exam.title }}</span>
               <span class="mt-1 block text-muted">{{ services.exam.text }}</span>
@@ -118,9 +117,8 @@ const services = {
           </div>
         </NuxtLink>
 
-        <NuxtLink :to="services.licence.href" class="tile reveal group border-accent-strong bg-accent-strong p-5 text-white sm:p-6 lg:col-span-3">
-          <Car class="h-7 w-7 text-brand" aria-hidden="true" />
-          <span class="mt-4 block text-[1.25rem] font-bold leading-snug text-white">{{ services.licence.title }}</span>
+        <NuxtLink :to="services.licence.href" class="tile group border-accent-strong bg-accent-strong p-5 text-white sm:p-6 lg:col-span-3">
+          <span class="block text-[1.25rem] font-bold leading-snug text-white">{{ services.licence.title }}</span>
           <span class="num mt-3 block text-[2.6rem] font-bold leading-none text-white">{{ exam('Vyšetření na řidičský průkaz') }}</span>
           <span class="mt-1 block text-[0.95rem] text-white/85">na řidičský průkaz, pojišťovna ho nehradí</span>
           <span class="mt-4 flex items-end justify-between gap-3">
@@ -129,13 +127,12 @@ const services = {
           </span>
         </NuxtLink>
 
-        <NuxtLink :to="services.oct.href" class="tile reveal group sm:flex-row lg:col-span-3">
+        <NuxtLink :to="services.oct.href" class="tile group sm:flex-row lg:col-span-3">
           <div class="overflow-hidden sm:w-[42%] sm:flex-none">
-            <NuxtImg src="/gallery/zarubova/pristrojove-vysetreni.webp" alt="Přístroj OCT v ordinaci v Poliklinice Zárubova" width="750" height="1000" sizes="100vw sm:300px" format="webp" loading="lazy" class="tile-img aspect-[4/3] h-full w-full object-cover sm:aspect-auto" />
+            <NuxtImg src="/gallery/zarubova/pristrojove-vysetreni.webp" alt="Přístroj OCT v ordinaci v Poliklinice Zárubova" width="750" height="1000" sizes="100vw sm:300px" format="webp" loading="lazy" class="aspect-[4/3] h-full w-full object-cover sm:aspect-auto" />
           </div>
           <div class="flex flex-1 items-start gap-3 p-5 sm:p-6">
             <span class="flex-1">
-              <ScanEye class="mb-3 h-6 w-6 text-accent" aria-hidden="true" />
               <span class="tile-title">{{ services.oct.title }}</span>
               <span class="mt-1 block text-muted">{{ services.oct.text }}</span>
             </span>
@@ -143,9 +140,8 @@ const services = {
           </div>
         </NuxtLink>
 
-        <NuxtLink :to="services.optics.href" class="tile reveal group border-tint-strong bg-tint p-5 sm:p-6 lg:col-span-3">
-          <Glasses class="h-7 w-7 text-accent" aria-hidden="true" />
-          <span class="mt-4 flex items-start gap-3">
+        <NuxtLink :to="services.optics.href" class="tile group border-tint-strong bg-tint p-5 sm:p-6 lg:col-span-3">
+          <span class="flex items-start gap-3">
             <span class="flex-1">
               <span class="tile-title">{{ services.optics.title }}</span>
               <span class="mt-1 block text-muted">{{ services.optics.text }}</span>
@@ -154,13 +150,12 @@ const services = {
           </span>
         </NuxtLink>
 
-        <NuxtLink :to="services.aesthetic.href" class="tile reveal group sm:flex-row-reverse lg:col-span-3">
+        <NuxtLink :to="services.aesthetic.href" class="tile group sm:flex-row-reverse lg:col-span-3">
           <div class="overflow-hidden sm:w-[42%] sm:flex-none">
-            <NuxtImg src="/vicka.jpg" alt="Oční víčka před plastickou operací a po ní" width="800" height="432" sizes="100vw sm:300px" format="webp" loading="lazy" class="tile-img aspect-[2/1] h-full w-full object-cover object-left sm:aspect-auto" />
+            <NuxtImg src="/vicka.jpg" alt="Oční víčka před plastickou operací a po ní" width="800" height="432" sizes="100vw sm:300px" format="webp" loading="lazy" class="aspect-[2/1] h-full w-full object-cover object-left sm:aspect-auto" />
           </div>
           <div class="flex flex-1 items-start gap-3 p-5 sm:p-6">
             <span class="flex-1">
-              <Syringe class="mb-3 h-6 w-6 text-accent" aria-hidden="true" />
               <span class="tile-title">{{ services.aesthetic.title }}</span>
               <span class="mt-1 block text-muted">{{ services.aesthetic.text }}</span>
             </span>
