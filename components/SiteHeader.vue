@@ -258,11 +258,20 @@ onBeforeUnmount(() => {
             @pointerup="onSheetUp"
             @pointercancel="onSheetUp"
           >
-            <SheetTitle class="text-[1.1rem] font-semibold">Menu</SheetTitle>
+            <SheetTitle class="sr-only">Menu</SheetTitle>
             <SheetDescription class="sr-only">Odkazy na stránky webu Videre</SheetDescription>
+            <div class="-mx-6 -mt-3 border-b border-line px-6 pb-3 pr-16">
+              <NuxtLink to="/" class="press flex min-h-[48px] w-fit items-center gap-3" @click="mobileOpen = false">
+                <NuxtImg src="/logo.png" alt="" width="80" height="54" class="h-8 w-auto" format="webp" loading="eager" />
+                <span class="leading-tight">
+                  <span class="block text-[1.1rem] font-semibold">Videre</span>
+                  <span class="block whitespace-nowrap text-[0.75rem] text-muted">oční a estetické centrum</span>
+                </span>
+              </NuxtLink>
+            </div>
             <nav aria-label="Mobilní navigace" class="mt-4">
               <ul class="space-y-4">
-                <li v-for="(item, n) in nav" :key="item.label" class="sheet-item" :style="{ '--i': n }">
+                <li v-for="item in nav" :key="item.label">
                   <template v-if="isGroup(item)">
                     <p class="px-3 text-[0.85rem] text-muted">{{ item.label }}</p>
                     <ul>
@@ -285,7 +294,7 @@ onBeforeUnmount(() => {
                   >{{ item.label }}</NuxtLink>
                 </li>
               </ul>
-              <NuxtLink to="/#ordinace" class="btn-primary sheet-item mt-6 w-full" :style="{ '--i': nav.length }" @click="mobileOpen = false"><Phone class="h-4 w-4" aria-hidden="true" />Objednat se</NuxtLink>
+              <NuxtLink to="/#ordinace" class="btn-primary mt-6 w-full" @click="mobileOpen = false"><Phone class="h-4 w-4" aria-hidden="true" />Objednat se</NuxtLink>
             </nav>
           </SheetContent>
         </Sheet>

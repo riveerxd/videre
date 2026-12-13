@@ -175,18 +175,9 @@
   from { transform: scale(1.06); }
 }
 
-@keyframes slide-in-x {
-  from { opacity: 0; transform: translateX(16px); }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
-  }
-
-  .sheet-item {
-    animation: slide-in-x 320ms var(--ease-out) both;
-    animation-delay: calc(80ms + var(--i, 0) * 35ms);
   }
 
   .rise {

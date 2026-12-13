@@ -11,7 +11,7 @@ export { default as SheetTitle } from "./SheetTitle.vue"
 export { default as SheetTrigger } from "./SheetTrigger.vue"
 
 export const sheetVariants = cva(
-  "fixed z-50 gap-4 bg-background p-6 shadow-lg transition data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:ease-out data-[state=closed]:ease-in data-[state=open]:[animation-duration:250ms] data-[state=closed]:[animation-duration:150ms]",
+  "fixed z-50 gap-4 bg-background p-6 shadow-lg transition data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:[animation-timing-function:var(--ease-out)] data-[state=closed]:[animation-timing-function:var(--ease-in)] data-[state=open]:[animation-duration:300ms] data-[state=closed]:[animation-duration:180ms]",
   {
     variants: {
       side: {
