@@ -84,11 +84,11 @@ onBeforeUnmount(() => {
       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-control focus:bg-ink focus:px-4 focus:py-3 focus:text-white"
     >Přejít na obsah</a>
 
-    <div class="wrap flex h-[4.5rem] items-center justify-between gap-4">
+    <div class="wrap flex h-16 items-center justify-between gap-4">
       <NuxtLink to="/" class="flex min-h-[48px] items-center gap-3">
-        <NuxtImg src="/logo.png" alt="" width="80" height="54" class="h-9 w-auto" format="webp" loading="eager" />
+        <NuxtImg src="/logo.png" alt="" width="80" height="54" class="h-8 w-auto" format="webp" loading="eager" />
         <span class="leading-tight">
-          <span class="block text-[1.15rem] font-semibold">Videre</span>
+          <span class="block text-[1.1rem] font-semibold">Videre</span>
           <span class="block whitespace-nowrap text-[0.75rem] text-muted">oční a estetické centrum</span>
         </span>
       </NuxtLink>
