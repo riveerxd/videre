@@ -91,6 +91,10 @@
     @apply grid h-10 w-10 flex-none place-items-center rounded-control bg-tint text-accent;
   }
 
+  .band {
+    background: linear-gradient(to bottom, var(--tint) calc(100% - 9rem), var(--page));
+  }
+
   .lift {
     transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), color 150ms, background-color 150ms;
   }

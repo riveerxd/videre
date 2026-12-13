@@ -53,7 +53,7 @@ const services = {
 
 <template>
   <div>
-    <section class="bg-tint" aria-labelledby="titulek">
+    <section class="band" aria-labelledby="titulek">
       <div class="wrap grid items-center gap-8 pb-10 pt-10 sm:pt-14 lg:grid-cols-[1fr_1.3fr] lg:gap-14 lg:pb-0">
         <div class="lg:pb-20">
           <h1 id="titulek" class="rise text-[2.5rem] font-bold leading-[1.05] tracking-[-0.01em] sm:text-[3.6rem]">Oční klinika Videre</h1>

@@ -3,7 +3,7 @@ defineProps<{ title: string; crumbs?: { label: string; href: string }[] }>()
 </script>
 
 <template>
-  <header class="mb-10 bg-tint">
+  <header class="band mb-10">
     <div class="wrap pb-10 pt-8 sm:pb-12 sm:pt-10">
     <nav v-if="crumbs?.length" aria-label="Drobečková navigace" class="mb-1 text-[0.9rem] text-muted">
       <ol class="flex flex-wrap items-center gap-1">
