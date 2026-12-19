@@ -29,7 +29,7 @@ export const offices: Office[] = [
     slug: 'zarubova',
     name: 'Poliklinika Zárubova',
     nameIn: 'v Poliklinice Zárubova',
-    district: 'Praha 4, Krč',
+    district: 'Praha 4, Kamýk',
     street: 'Zárubova 498/31',
     zip: '142 00',
     city: 'Praha 4',

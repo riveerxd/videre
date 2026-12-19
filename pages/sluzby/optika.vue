@@ -4,13 +4,13 @@ import { officeBySlug, telHref } from '~/lib/clinic'
 const office = officeBySlug('zarubova')
 const { addBreadcrumbSchema, addLocalBusinessSchema } = useStructuredData()
 const description =
-  'Oční optika v čekárně ordinace v Poliklinice Zárubova (Praha 4). Přes 130 obrub, brýle od 218 Kč po příspěvku pojišťovny, doživotní záruka a dodání do týdne.'
+  'Oční optika v čekárně ordinace v Poliklinice Zárubova (Praha 4). Přes 130 obrub, příspěvek pojišťovny na dětské brýle, doživotní záruka a dodání do týdne.'
 
 
 useSeoMeta({
-  title: 'Oční optika Praha 4, brýle od 218 Kč | Oční klinika Videre',
+  title: 'Oční optika Praha 4, Poliklinika Zárubova | Oční klinika Videre',
   description,
-  ogTitle: 'Oční optika Praha 4, brýle od 218 Kč',
+  ogTitle: 'Oční optika Praha 4, Poliklinika Zárubova',
   ogDescription: description,
   ogImage: 'https://www.videre.cz/poliklinika_zarubova.jpg',
   ogLocale: 'cs_CZ',
@@ -43,9 +43,9 @@ addLocalBusinessSchema({
 
 const facts = [
   { title: 'Doživotní záruka', text: 'Na všechny brýle.' },
-  { title: 'Přes 130 obrub', text: 'Vyzkoušíte si je přímo v čekárně, klidně během čekání na vyšetření.' },
+  { title: 'Přes 130 obrub', text: 'Vyzkoušíte si je přímo v čekárně, klidně ještě před vyšetřením.' },
   { title: 'Poradíme s výběrem', text: 'Optici vám pomohou vybrat brýle podle typu obličeje a oční vady.' },
-  { title: 'Dodání do týdne', text: 'Hotové brýle s pouzdrem přijdou domů na dobírku.' },
+  { title: 'Dodání do týdne', text: 'Hotové brýle s pouzdrem vám přijdou domů na dobírku.' },
   { title: 'Servis', text: 'Drobné opravy, úpravy a čištění brýlí ultrazvukem.' },
 ]
 
@@ -65,16 +65,19 @@ const steps = [
     >
       <p>
         V čekárně naší ordinace v Poliklinice Zárubova najdete optiku Optiscont s.r.o. Brýle si vyberete a objednáte na jednom místě, ještě než
-        odejdete z vyšetření.
+        odejdete z ordinace.
       </p>
     </PageIntro>
 
     <div class="wrap grid gap-12 lg:grid-cols-[1fr_22rem]">
       <div class="space-y-14">
         <section aria-labelledby="cena" class="panel p-5 sm:p-6">
-          <h2 id="cena" class="text-[1.05rem] font-medium text-muted">Cena</h2>
-          <p class="num mt-1 text-[1.8rem] font-semibold leading-tight">Kompletní brýle od 218 Kč</p>
-          <p class="mt-1 text-muted">po odečtení maximálního příspěvku zdravotní pojišťovny</p>
+          <h2 id="cena" class="text-[1.05rem] font-medium text-muted">Příspěvek pojišťovny</h2>
+          <p class="mt-1 text-[1.4rem] font-semibold leading-tight">Na dětské brýle přispívá zdravotní pojišťovna</p>
+          <p class="mt-2 text-muted">
+            Dětem do 17 let hradí pojišťovna část ceny brýlí na poukaz od očního lékaře. Dospělým přispívá jen při dioptriích nad ±10.
+            Kolik vám pojišťovna uhradí, spočítáme v optice.
+          </p>
         </section>
 
         <section aria-labelledby="postup">
@@ -91,7 +94,7 @@ const steps = [
         </section>
 
         <section aria-labelledby="co-nabizime">
-          <h2 id="co-nabizime" class="text-[1.6rem] font-bold">Co u nás máte</h2>
+          <h2 id="co-nabizime" class="text-[1.6rem] font-bold">Co nabízíme</h2>
           <dl class="mt-4 divide-y divide-line border-y border-line">
             <div v-for="fact in facts" :key="fact.title" class="grid gap-1 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
               <dt class="font-medium">{{ fact.title }}</dt>

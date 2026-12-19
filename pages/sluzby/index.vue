@@ -31,8 +31,8 @@ addServiceSchema({
 const services = [
   'Komplexní oční vyšetření dětí a dospělých a předpis brýlové korekce',
   'Zhotovení brýlí v naší oční optice',
-  'Vyšetření a diagnostika chorob předního a zadního očního segmentu: slzné cesty, onemocnění rohovky, šedý zákal, makulární degenerace, glaukom, oční projevy diabetu, hypertenze a cévních patologií',
-  'Vyšetření, předoperační příprava a objednání k operaci katarakty (šedý zákal), glaukomu (zelený zákal) a sítnice, péče o pacienty po operaci',
+  'Vyšetření a diagnostika chorob předního a zadního očního segmentu: onemocnění slzných cest, onemocnění rohovky, šedý zákal, makulární degenerace, glaukom, oční projevy diabetu, hypertenze a cévních patologií',
+  'Vyšetření, předoperační příprava a objednání k operaci katarakty (šedého zákalu), glaukomu (zeleného zákalu) a sítnice, péče o pacienty po operaci',
   'Preventivní a vstupní prohlídky, vyšetření na řidičský a zbrojní průkaz',
   'Vyšetření na kontaktní čočky, jejich aplikace a pravidelné kontroly',
   'Nadstandardní diagnostika: počítačový perimetr, OCT, pachymetr',
@@ -50,15 +50,15 @@ const technologies = [
   },
   {
     name: 'Perimetr',
-    text: 'Vyšetřuje zorné pole. Mapuje funkci sítnice, zrakového nervu a zrakové dráhy až k centru vidění v mozku. Provádí se také u řidičů, když je potřeba ověřit periferní vidění.',
+    text: 'Vyšetřuje zorné pole. Mapuje funkci sítnice, zrakového nervu a zrakové dráhy až k centru vidění v mozku. Vyšetření se provádí také u řidičů, když je potřeba ověřit periferní vidění.',
   },
   {
     name: 'OCT',
-    text: 'Infračerveným světlem zobrazí tkáně oka v příčném řezu. Pomáhá stanovit diagnózu, porovnat vyšetření v čase, naplánovat léčbu a ověřit, jestli zabírá.',
+    text: 'Infračerveným světlem zobrazí tkáně oka v příčném řezu. Pomáhá stanovit diagnózu, porovnat výsledky v čase, naplánovat léčbu a ověřit, jestli zabírá.',
   },
   {
     name: 'Pachymetr',
-    text: 'Ultrazvukem měří tloušťku rohovky. Bez ní nejde správně vyhodnotit nitrooční tlak u glaukomu, a v refrakční chirurgii podle ní lékař volí způsob operace.',
+    text: 'Ultrazvukem měří tloušťku rohovky. Bez této hodnoty nejde správně vyhodnotit nitrooční tlak u glaukomu a v refrakční chirurgii podle ní lékař volí způsob operace.',
   },
 ]
 </script>
@@ -111,7 +111,7 @@ const technologies = [
           <p class="font-medium">Další služby</p>
           <p>
             <NuxtLink to="/sluzby/optika" class="link inline-flex min-h-[44px] items-center">Optika</NuxtLink><br>
-            <span class="text-[0.95rem] text-muted">Brýle vyberete v čekárně ordinace v Poliklinice Zárubova.</span>
+            <span class="text-[0.95rem] text-muted">Brýle si vyberete v čekárně ordinace v Poliklinice Zárubova.</span>
           </p>
           <p>
             <NuxtLink to="/sluzby/esteticka-medicina" class="link inline-flex min-h-[44px] items-center">Estetická medicína</NuxtLink><br>

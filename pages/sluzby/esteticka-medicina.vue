@@ -3,7 +3,7 @@ import { aestheticPrices, eyelidPrices } from '~/lib/prices'
 
 const { addBreadcrumbSchema, addServiceSchema } = useStructuredData()
 const description =
-  'Blefaroplastika horních nebo dolních víček za 17 000 Kč včetně konzultace a kontroly. Botulotoxin (Dysport), výplně kyselinou hyaluronovou a mezoterapie v Praze.'
+  'Blefaroplastika horních nebo dolních víček za 17 000 Kč včetně konzultace a kontroly. Botulotoxin (Dysport), výplně s kyselinou hyaluronovou a mezoterapie v Praze.'
 
 
 useSeoMeta({
@@ -54,13 +54,13 @@ const treatments = [
   },
   {
     id: 'vypln',
-    title: 'Výplně kyselinou hyaluronovou',
+    title: 'Výplně s kyselinou hyaluronovou',
     price: `${fromPrice('vypln')} za 1 ml`,
     text: 'Ošetření provádí lékař.',
     items: [
       'Zvětšení objemu rtů',
       'Vyplnění nosoretních vrásek',
-      'Korekce prohlubně pod bradou',
+      'Korekce prohlubně na bradě',
       'Vyplnění hlubokých vrásek v obličeji',
     ],
   },
@@ -68,12 +68,12 @@ const treatments = [
     id: 'mezoterapie',
     title: 'Mezoterapie',
     price: fromPrice('mezoterapie'),
-    text: 'Injekční aplikace výživných látek pod kůži, aby se zlepšil celkový stav pleti. Ošetření provádí lékař.',
+    text: 'Injekční aplikace výživných látek do kůže, aby se zlepšil celkový stav pleti. Ošetření provádí lékař.',
     items: [],
   },
   {
     id: 'rasy',
-    title: 'Kapky k prodlužování řas',
+    title: 'Kapky na růst řas',
     price: aestheticPrices.find(g => g.id === 'dalsi')?.items[1]?.price,
     text: 'Kapky prodlouží, zahustí a zvýrazní vlastní řasy. Máme s nimi dobré zkušenosti a chválí je i kosmetičky, které jim dávají přednost před lepením umělých řas.',
     items: [],

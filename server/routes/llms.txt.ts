@@ -15,7 +15,7 @@ export default defineEventHandler(event => {
   setHeader(event, 'Content-Type', 'text/plain; charset=utf-8')
   return `# Oční klinika Videre
 
-> Oční lékaři pro děti i dospělé v Praze 4 (Krč) a v Praze 8 (Kobylisy). Vyšetření zraku, předpis brýlí a kontaktních čoček, OCT sítnice, vyšetření na řidičský a zbrojní průkaz, optika a estetické zákroky na víčkách. Provozuje ${company.name}, IČO ${company.ico}. Objednání po telefonu.
+> Oční lékaři pro děti i dospělé v Praze 4 (Kamýk) a v Praze 8 (Kobylisy). Vyšetření zraku, předpis brýlí a kontaktních čoček, OCT sítnice, vyšetření na řidičský a zbrojní průkaz, optika a estetické zákroky na víčkách. Provozuje ${company.name}, IČO ${company.ico}. Objednání po telefonu.
 
 ## Ordinace
 

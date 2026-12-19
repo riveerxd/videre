@@ -94,7 +94,7 @@ const mapSrc = computed(
             <span class="icon-chip"><MapPin class="h-5 w-5" aria-hidden="true" /></span>
             <p>
               {{ office.street }}, {{ office.zip }} {{ office.city }}<br>
-              <a :href="mapyCzUrl(office)" class="link inline-flex min-h-[44px] items-center" rel="noopener noreferrer">Otevřít v Mapy.cz</a>
+              <a :href="mapyCzUrl(office)" class="link inline-flex min-h-[44px] items-center" rel="noopener noreferrer">Otevřít na Mapy.cz</a>
             </p>
           </div>
         </div>
@@ -115,7 +115,7 @@ const mapSrc = computed(
       <p class="mt-1 text-muted">{{ office.street }}, {{ office.zip }} {{ office.city }}</p>
       <div class="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-panel border border-line bg-tint sm:aspect-[16/7]">
         <p class="absolute inset-0 flex items-center justify-center p-6 text-center text-muted">
-          Mapa se načítá. Když se nenačte, použijte odkaz Otevřít v Mapy.cz.
+          Mapa se načítá. Když se nenačte, použijte odkaz Otevřít na Mapy.cz.
         </p>
         <iframe
           :src="mapSrc"

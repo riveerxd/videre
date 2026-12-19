@@ -1,12 +1,12 @@
 <script setup lang="ts">
 const { addBreadcrumbSchema } = useStructuredData()
-const description = 'Kliniky, se kterými Oční klinika Videre spolupracuje: zubní klinika NClinic v Praze 4 a oční klinika Videre 2 v Praze 7.'
+const description = 'Kliniky, se kterými oční klinika Videre spolupracuje: zubní klinika NClinic v Praze 4 a oční klinika Videre 2 v Praze 7.'
 
 
 useSeoMeta({
   title: 'Partnerské kliniky | Oční klinika Videre',
   description,
-  ogTitle: 'Partnerské kliniky Oční kliniky Videre',
+  ogTitle: 'Partnerské kliniky oční kliniky Videre',
   ogDescription: description,
   ogImage: 'https://www.videre.cz/heroimage.webp',
   ogLocale: 'cs_CZ',
@@ -46,7 +46,7 @@ useHead({
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: 'Partnerské kliniky Oční kliniky Videre',
+        name: 'Partnerské kliniky oční kliniky Videre',
         itemListElement: partners.map((p, i) => ({
           '@type': 'ListItem',
           position: i + 1,

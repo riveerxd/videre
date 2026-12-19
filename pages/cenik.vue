@@ -74,7 +74,7 @@ useHead({
 
       <aside aria-label="Poznámky k cenám">
         <div class="panel p-5 lg:sticky lg:top-24">
-          <h2 class="font-medium">Dobré vědět</h2>
+          <h2 class="font-medium">Co je dobré vědět</h2>
           <ul class="mt-2 space-y-2 text-[0.95rem] text-muted">
             <li v-for="note in priceNotes" :key="note">{{ note }}</li>
           </ul>

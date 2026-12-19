@@ -8,9 +8,9 @@ const description =
 
 
 useSeoMeta({
-  title: 'Oční lékař Praha 8 Kobylisy, Poliklinika Čumpelíkova | Videre',
+  title: 'Oční lékař Praha 8, Kobylisy, Poliklinika Čumpelíkova | Videre',
   description,
-  ogTitle: 'Oční lékař Praha 8 Kobylisy, Poliklinika Čumpelíkova',
+  ogTitle: 'Oční lékař Praha 8, Kobylisy, Poliklinika Čumpelíkova',
   ogDescription: description,
   ogImage: 'https://www.videre.cz/poliklinika_cumpelikova.jpg',
   ogLocale: 'cs_CZ',

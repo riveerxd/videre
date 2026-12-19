@@ -4,13 +4,13 @@ import { officeBySlug } from '~/lib/clinic'
 const office = officeBySlug('zarubova')
 const { addBreadcrumbSchema } = useStructuredData()
 const description =
-  'Oční lékař v Poliklinice Zárubova, Praha 4, Krč. Vyšetření dětí i dospělých, optika v čekárně, OCT sítnice. Ordinační hodiny a telefon na objednání.'
+  'Oční lékař v Poliklinice Zárubova, Praha 4, Kamýk. Vyšetření dětí i dospělých, optika v čekárně, OCT sítnice. Ordinační hodiny a telefon na objednání.'
 
 
 useSeoMeta({
-  title: 'Oční lékař Praha 4 Krč, Poliklinika Zárubova | Videre',
+  title: 'Oční lékař Praha 4, Kamýk, Poliklinika Zárubova | Videre',
   description,
-  ogTitle: 'Oční lékař Praha 4 Krč, Poliklinika Zárubova',
+  ogTitle: 'Oční lékař Praha 4, Kamýk, Poliklinika Zárubova',
   ogDescription: description,
   ogImage: 'https://www.videre.cz/poliklinika_zarubova.jpg',
   ogLocale: 'cs_CZ',

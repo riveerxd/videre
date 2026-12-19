@@ -25,7 +25,7 @@ export const examPrices: PriceGroup = {
     },
     { name: 'Vyšetření OCT sítnice, obě oči', price: '700 Kč', note: 'Pojištěnci VZP (111) a RBP (213) v Poliklinice Zárubova zdarma' },
     { name: 'Preventivní vyšetření samoplátce, nepojištěný klient', price: '2 000 Kč' },
-    { name: 'Výpis z karty', price: '300 Kč' },
+    { name: 'Výpis ze zdravotnické dokumentace', price: '300 Kč' },
     { name: 'Sepsání potvrzení', price: '800 Kč', note: 'Potvrzení, které nesouvisí s léčbou' },
   ],
 }
@@ -34,7 +34,7 @@ export const aestheticPrices: PriceGroup[] = [
   {
     id: 'vypln',
     title: 'Výplně',
-    items: [{ name: 'Aplikace intradermálních výplní kyselinou hyaluronovou', price: '4 999 Kč', note: 'Cena za 1 ml' }],
+    items: [{ name: 'Aplikace intradermálních výplní s kyselinou hyaluronovou', price: '4 999 Kč', note: 'Cena za 1 ml' }],
   },
   {
     id: 'botox',
@@ -44,7 +44,7 @@ export const aestheticPrices: PriceGroup[] = [
       { name: 'Svislé vrásky mezi obočím', price: '3 000 Kč', note: '25 jednotek' },
       { name: 'Vrásky u vnějších koutků očí', price: '3 000 Kč', note: '25 jednotek' },
       { name: 'Proti pocení, obě podpaží', price: '7 000 Kč', note: '50 jednotek' },
-      { name: 'Individuální dávka', price: '130 Kč', note: 'Cena za 1 jednotku, když chcete méně jednotek' },
+      { name: 'Individuální dávka', price: '130 Kč', note: 'Cena za 1 jednotku při menší dávce' },
     ],
   },
   {
@@ -57,7 +57,7 @@ export const aestheticPrices: PriceGroup[] = [
     title: 'Další zákroky',
     items: [
       { name: 'Odstranění patologických útvarů v oblasti očních víček', price: 'od 1 000 Kč' },
-      { name: 'Kapky k prodlužování řas a vyšetření', price: '1 500 Kč', note: '1 lahvička' },
+      { name: 'Kapky na růst řas a vyšetření', price: '1 500 Kč', note: '1 lahvička' },
     ],
   },
 ]

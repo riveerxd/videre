@@ -18,6 +18,7 @@ const priceOf = (groups: PriceGroup[], name: string) => {
 export const exam = (name: string) => priceOf([examPrices], name)
 const aesthetic = (name: string) => priceOf([...aestheticPrices, eyelidPrices], name)
 const zarubova = officeBySlug('zarubova')
+const sameOr = (a: string, b: string, same: string, prefix: string) => (a === b ? same : `${prefix}${b}`)
 const phones = offices.map(o => `${o.name} ${o.phone}`).join(', ')
 
 export const faqs: Faq[] = [
@@ -31,21 +32,21 @@ export const faqs: Faq[] = [
   {
     id: 'ridicsky-prukaz',
     question: 'Kolik stojí oční vyšetření na řidičský průkaz?',
-    answer: `Vyšetření na řidičský průkaz stojí ${exam('Vyšetření na řidičský průkaz')}, pro seniory ${exam('Vyšetření na řidičský průkaz, senioři')}. Vyšetření na zbrojní průkaz stojí ${exam('Vyšetření na zbrojní průkaz')}. Zdravotní pojišťovny tato vyšetření nehradí a platí se přímo v ordinaci.`,
+    answer: `Vyšetření na řidičský průkaz stojí ${exam('Vyšetření na řidičský průkaz')}${sameOr(exam('Vyšetření na řidičský průkaz'), exam('Vyšetření na řidičský průkaz, senioři'), ', stejná cena platí i pro seniory', ', pro seniory ')}. Vyšetření na zbrojní průkaz stojí ${exam('Vyšetření na zbrojní průkaz')}. Zdravotní pojišťovny tato vyšetření nehradí a platí se přímo v ordinaci.`,
     href: '/cenik/',
     linkLabel: 'Celý ceník',
   },
   {
     id: 'oct',
     question: 'Co je OCT vyšetření a kolik stojí?',
-    answer: `OCT (optická koherenční tomografie) je bezkontaktní vyšetření, které zobrazí sítnici a zrakový nerv v řezu. Pomáhá odhalit onemocnění sítnice a zelený zákal. Vyšetření obou očí stojí ${exam('Vyšetření OCT sítnice, obě oči')}. Pojištěnci VZP (111) a RBP (213) ho mají ${zarubova.nameIn} zdarma.`,
+    answer: `OCT (optická koherentní tomografie) je bezkontaktní vyšetření, které zobrazí sítnici a zrakový nerv v řezu. Pomáhá odhalit onemocnění sítnice a zelený zákal. Vyšetření obou očí stojí ${exam('Vyšetření OCT sítnice, obě oči')}. Pojištěnci VZP (111) a RBP (213) ho mají ${zarubova.nameIn} zdarma.`,
     href: '/sluzby/',
     linkLabel: 'Vyšetření a přístroje',
   },
   {
     id: 'blefaroplastika',
     question: 'Kolik stojí operace očních víček (blefaroplastika)?',
-    answer: `Plastická operace horních víček stojí ${aesthetic('Plastická operace horních víček')}, operace dolních víček ${aesthetic('Plastická operace dolních víček')}. Cena zahrnuje předoperační konzultaci, samotný zákrok i pooperační kontrolu.`,
+    answer: `Plastická operace horních víček stojí ${aesthetic('Plastická operace horních víček')}${sameOr(aesthetic('Plastická operace horních víček'), aesthetic('Plastická operace dolních víček'), ', stejně jako operace dolních víček', ', operace dolních víček ')}. Cena zahrnuje předoperační konzultaci, samotný zákrok i pooperační kontrolu.`,
     href: '/sluzby/esteticka-medicina/',
     linkLabel: 'Estetická medicína',
   },

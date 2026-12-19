@@ -6,7 +6,7 @@ import { ChevronRight, Phone } from 'lucide-vue-next'
 const { addWebsiteSchema, addMedicalOrganizationSchema } = useStructuredData()
 
 const description =
-  'Oční lékaři pro děti i dospělé v poliklinikách Zárubova (Praha 4, Krč) a Čumpelíkova (Praha 8, Kobylisy). Vyšetření očí i na řidičský průkaz, brýle, OCT a blefaroplastika.'
+  'Oční lékaři pro děti i dospělé v poliklinikách Zárubova (Praha 4, Kamýk) a Čumpelíkova (Praha 8, Kobylisy). Oční vyšetření, vyšetření na řidičský průkaz, brýle, OCT a blefaroplastika.'
 
 
 useSeoMeta({
@@ -46,8 +46,8 @@ const services = {
   exam: { title: 'Oční vyšetření a diagnostika', href: '/sluzby', text: 'Děti i dospělí, předpis brýlí a kontaktních čoček, zelený a šedý zákal, sítnice. Vyšetření pro pojištěnce hradí pojišťovna.' },
   licence: { title: 'Vyšetření na řidičský a zbrojní průkaz', href: '/cenik', text: `Na zbrojní průkaz ${exam('Vyšetření na zbrojní průkaz')}. Platí se přímo v ordinaci.` },
   oct: { title: 'OCT vyšetření sítnice', href: '/cenik', text: '700 Kč za obě oči. Pojištěnci VZP (111) a RBP (213) ho mají v Poliklinice Zárubova zdarma.' },
-  optics: { title: 'Optika', href: '/sluzby/optika', text: 'Přímo v čekárně naší ordinace v Poliklinice Zárubova. Kompletní brýle od 218 Kč po odečtení příspěvku pojišťovny.' },
-  aesthetic: { title: 'Estetická medicína', href: '/sluzby/esteticka-medicina', text: 'Plastická operace víček (blefaroplastika) 17 000 Kč, Botox od 3 000 Kč, výplně kyselinou hyaluronovou a mezoterapie.' },
+  optics: { title: 'Optika', href: '/sluzby/optika', text: 'Přímo v čekárně naší ordinace v Poliklinice Zárubova. Přes 130 obrub, hotové brýle do týdne.' },
+  aesthetic: { title: 'Estetická medicína', href: '/sluzby/esteticka-medicina', text: 'Plastická operace víček (blefaroplastika) 17 000 Kč, Botox od 3 000 Kč, výplně s kyselinou hyaluronovou a mezoterapie.' },
 }
 </script>
 
@@ -58,7 +58,7 @@ const services = {
         <div class="lg:pb-20">
           <h1 id="titulek" class="rise text-[2.5rem] font-bold leading-[1.05] tracking-[-0.01em] sm:text-[3.6rem]">Oční klinika Videre</h1>
           <p class="rise mt-5 max-w-[30rem] text-[1.15rem] text-muted" style="--i: 1">
-            Oční lékaři pro děti i dospělé v Praze 4 (Krč) a v Praze 8 (Kobylisy). Objednáváme po telefonu.
+            Oční lékaři pro děti i dospělé v Praze 4 (Kamýk) a v Praze 8 (Kobylisy). Objednáváme po telefonu.
           </p>
           <ul class="mt-7 grid gap-3 sm:max-w-[30rem]">
             <li v-for="(office, n) in offices" :key="office.slug" class="rise" :style="{ '--i': n + 2 }">
