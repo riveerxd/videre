@@ -304,6 +304,7 @@ const location = {
                 </CardHeader>
                 <CardContent class="p-8 pt-4">
                   <div class="space-y-4">
+                    <HolidayHoursNote />
                     <div
                       v-for="(hour, idx) in location.hours"
                       :key="idx"

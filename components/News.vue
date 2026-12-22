@@ -7,8 +7,8 @@ const { fadeInUp, stagger, cardEntrance } = useAnimations()
 const news = [
   {
     title: 'Dovolená v ordinacích',
-    description: 'Do 4. 1. 2026 včetně máme v našich ordinacích dovolenou. Děkujeme za pochopení a přejeme krásné svátky.',
-    date: '2025-12-20',
+    description: 'Od 23. 12. do 3. 1. máme v našich ordinacích dovolenou, otevíráme v pondělí 4. 1. 2027. Děkujeme za pochopení a přejeme krásné svátky.',
+    date: '2026-12-22',
     icon: 'calendar'
   },
   {

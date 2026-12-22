@@ -6,6 +6,7 @@
 
     <!-- Content -->
     <Navbar />
+    <HolidayPopup />
     <main class="relative z-10">
       <slot />
     </main>

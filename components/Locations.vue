@@ -152,6 +152,7 @@ const locations = [
                 </div>
                 
                 <div class="pl-14 space-y-2">
+                  <HolidayHoursNote />
                   <div
                     v-for="(hour, idx) in location.hours"
                     :key="idx"
