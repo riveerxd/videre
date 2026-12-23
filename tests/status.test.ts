@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { news, officeBySlug } from '../lib/clinic'
-import { activeNews, officeStatus, pragueNow } from '../lib/status'
+import { activeNews, officeStatus, pragueNow, showClosure } from '../lib/status'
 
 const zarubova = officeBySlug('zarubova').hours
 const cumpelikova = officeBySlug('cumpelikova').hours
@@ -44,6 +44,22 @@ describe('officeStatus', () => {
   })
 })
 
+describe('holiday closure', () => {
+  const on = (isoDate: string, day: number, minutes: number) => ({ isoDate, day, minutes })
+
+  it('is closed on working hours during the closure', () => {
+    expect(officeStatus(cumpelikova, on('2026-12-23', 3, 600))).toEqual({ open: false, text: 'Nyní zavřeno, otevíráme v pondělí 4.\u00a01. v\u00a08:00' })
+    expect(officeStatus(zarubova, on('2027-01-03', 0, 1439)).text).toBe('Nyní zavřeno, otevíráme v pondělí 4.\u00a01. v\u00a013:00')
+  })
+
+  it('is back to normal the day after', () => {
+    expect(officeStatus(cumpelikova, on('2027-01-04', 1, 600)).open).toBe(true)
+    expect(officeStatus(cumpelikova, on('2026-12-22', 2, 600)).open).toBe(true)
+    expect(showClosure('2027-01-03')).toBe(true)
+    expect(showClosure('2027-01-04')).toBe(false)
+  })
+})
+
 describe('office hours', () => {
   it('keeps the Thursday hours from the January 2026 update for Zárubova', () => {
     expect(zarubova[4]).toEqual([['8:00', '12:30'], ['13:00', '18:00']])
@@ -62,8 +78,8 @@ describe('time preposition', () => {
 describe('activeNews', () => {
   it('hides the holiday notice after its last day', () => {
     const titles = (iso: string) => activeNews(news, iso).map(n => n.title)
-    expect(titles('2026-01-04')).toContain('Dovolená v ordinacích')
-    expect(titles('2026-01-05')).not.toContain('Dovolená v ordinacích')
+    expect(titles('2027-01-03')).toContain('Dovolená v ordinacích')
+    expect(titles('2027-01-04')).not.toContain('Dovolená v ordinacích')
     expect(titles('2026-12-13')).toEqual(['Přijímáme nové pacienty'])
   })
 

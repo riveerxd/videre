@@ -1,11 +1,13 @@
-import { company, dayNames, formatRanges, offices } from '../../lib/clinic'
+import { closure, company, dayNames, formatRanges, offices } from '../../lib/clinic'
 import { aestheticPrices, examPrices, eyelidPrices, priceNotes } from '../../lib/prices'
 import { faqs } from '../../lib/faq'
+import { formatDay, pragueNow, showClosure } from '../../lib/status'
 
 const site = 'https://www.videre.cz'
 
 const hours = (o: (typeof offices)[number]) =>
   [1, 2, 3, 4, 5].map(d => `  - ${dayNames[d]}: ${formatRanges(o.hours[d])}`).join('\n') + '\n  - Sobota, neděle: zavřeno'
+  + (showClosure(pragueNow().isoDate) ? `\n  - Vánoce, ${formatDay(closure.from)} až ${formatDay(closure.to)}: zavřeno` : '')
 
 const prices = [examPrices, ...aestheticPrices, eyelidPrices]
   .map(g => `### ${g.title}\n` + g.items.map(i => `- ${i.name}: ${i.price}${i.note ? ` (${i.note})` : ''}`).join('\n'))

@@ -1,4 +1,4 @@
-import { dayNames, type NewsItem, type Range } from './clinic'
+import { closure, dayNames, type NewsItem, type Range } from './clinic'
 
 export interface PragueNow {
   day: number
@@ -47,7 +47,32 @@ export const at = (time: string) => {
   return `${[2, 3, 4, 12, 14, 20, 21, 22, 23].includes(hour) ? 've' : 'v'} ${time}`
 }
 
+const nextDay = (isoDate: string) => {
+  const date = new Date(`${isoDate}T12:00:00Z`)
+  date.setUTCDate(date.getUTCDate() + 1)
+  return date
+}
+
+export const formatDay = (isoDate: string) => {
+  const [, m, d] = isoDate.split('-').map(Number)
+  return `${d}.\u00a0${m}.`
+}
+
+// first open day after the closure
+export const reopening = () => {
+  const date = nextDay(closure.to)
+  return { day: date.getUTCDay(), isoDate: date.toISOString().slice(0, 10) }
+}
+
+export const isClosure = (isoDate: string) => isoDate >= closure.from && isoDate <= closure.to
+export const showClosure = (isoDate: string) => isoDate <= closure.to
+
 export const officeStatus = (hours: Range[][], now: PragueNow): OfficeStatus => {
+  if (isClosure(now.isoDate)) {
+    const { day, isoDate } = reopening()
+    const first = hours[day]?.[0]
+    return { open: false, text: `Nyní zavřeno, otevíráme ${onDay[day]} ${formatDay(isoDate)}${first ? ` ${at(first[0]).replace(' ', '\u00a0')}` : ''}` }
+  }
   const today = hours[now.day] ?? []
   for (const [a, b] of today) {
     if (now.minutes >= toMinutes(a) && now.minutes < toMinutes(b)) {

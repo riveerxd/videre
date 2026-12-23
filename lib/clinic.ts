@@ -89,6 +89,9 @@ export const mapyCzUrl = (office: Office) =>
 export const formatRanges = (ranges: Range[]) =>
   ranges.length ? ranges.map(([a, b]) => `${a}-${b}`).join(', ') : 'zavřeno'
 
+// holiday closure of both offices, first and last closed day
+export const closure = { from: '2026-12-23', to: '2027-01-03' }
+
 export interface NewsItem {
   title: string
   text: string
@@ -100,9 +103,9 @@ export interface NewsItem {
 export const news: NewsItem[] = [
   {
     title: 'Dovolená v ordinacích',
-    text: 'Do 4. 1. 2026 včetně máme v obou ordinacích dovolenou. Děkujeme za pochopení a přejeme krásné svátky.',
-    date: '2025-12-20',
-    until: '2026-01-04',
+    text: 'Od 23. 12. do 3. 1. máme v obou ordinacích zavřeno, otevíráme v pondělí 4. 1. 2027. Děkujeme za pochopení a přejeme krásné svátky.',
+    date: '2026-12-22',
+    until: '2027-01-03',
   },
   {
     title: 'Přijímáme nové pacienty',
