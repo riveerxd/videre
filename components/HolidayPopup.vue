@@ -1,30 +1,45 @@
 <script setup lang="ts">
-const { visible, dismiss } = useHolidayPopup()
+import { X } from 'lucide-vue-next'
+import { closure } from '~/lib/clinic'
+import { formatDay, pragueNow, reopening, showClosure } from '~/lib/status'
+
+const DISMISS_KEY = 'vanoce-2026-zavreno'
+const visible = ref(false)
+const back = reopening()
+
+onMounted(() => {
+  let dismissed = false
+  try { dismissed = localStorage.getItem(DISMISS_KEY) === '1' } catch {}
+  visible.value = !dismissed && showClosure(pragueNow().isoDate)
+})
+
+const dismiss = () => {
+  visible.value = false
+  try { localStorage.setItem(DISMISS_KEY, '1') } catch {}
+}
 </script>
 
 <template>
   <Transition
-    enter-active-class="transition duration-300 ease-out"
-    enter-from-class="opacity-0 -translate-y-3"
-    leave-active-class="transition duration-200 ease-in"
-    leave-to-class="opacity-0 -translate-y-3"
+    enter-active-class="transition duration-200 [transition-timing-function:var(--ease-out)]"
+    enter-from-class="opacity-0 -translate-y-2"
+    leave-active-class="transition duration-150 [transition-timing-function:var(--ease-in)]"
+    leave-to-class="opacity-0 -translate-y-2"
   >
-    <section v-if="visible" aria-label="Vánoční provoz" class="fixed left-4 right-4 z-40 flex items-start gap-3 sm:left-auto sm:w-80 top-24 rounded-2xl border border-primary/30 bg-background p-4 shadow-xl sm:right-8">
-      <div class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-      </div>
-      <div class="min-w-0 flex-1">
-        <p class="text-lg font-bold leading-snug text-foreground">Vánoční provoz</p>
-        <p class="mt-1 leading-relaxed text-muted-foreground [&>strong]:text-foreground">
-          Od <strong>{{ HOLIDAY_FROM }}</strong> do <strong>{{ HOLIDAY_TO }}</strong> máme zavřeno. Otevíráme v pondělí <strong class="whitespace-nowrap">{{ HOLIDAY_REOPENS }}</strong>. Přejeme Vám krásné svátky.
+    <section
+      v-if="visible"
+      aria-label="Vánoční provoz"
+      class="panel fixed left-4 right-4 top-20 z-30 flex items-start gap-2 py-3 pl-5 pr-2 shadow-[0_2px_4px_rgb(16_29_33/0.08),0_12px_32px_rgb(16_29_33/0.14)] sm:left-auto sm:right-4 sm:w-72"
+    >
+      <div class="min-w-0 flex-1 py-1">
+        <p class="text-[1.1rem] font-semibold">Vánoční provoz</p>
+        <p class="num mt-1 text-[0.95rem] text-muted">
+          Od <strong class="font-semibold text-ink">{{ formatDay(closure.from) }}</strong> do <strong class="font-semibold text-ink">{{ formatDay(closure.to) }}</strong> máme zavřeno.
+          Otevíráme v pondělí <strong class="font-semibold text-ink">{{ formatDay(back.isoDate) }}&nbsp;{{ back.isoDate.slice(0, 4) }}</strong>. Přejeme Vám krásné svátky.
         </p>
       </div>
-      <button type="button" aria-label="Zavřít oznámení" class="flex h-11 w-11 flex-shrink-0 items-center justify-center -mr-1 -mt-1 rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" @click="dismiss">
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
-        </svg>
+      <button type="button" class="press flex h-12 w-12 flex-none items-center justify-center rounded-control text-muted hover:text-accent active:bg-tint" aria-label="Zavřít oznámení" @click="dismiss">
+        <X class="h-5 w-5" aria-hidden="true" />
       </button>
     </section>
   </Transition>

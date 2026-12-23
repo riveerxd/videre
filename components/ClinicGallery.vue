@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { Motion } from 'motion-v'
 import { Expand } from 'lucide-vue-next'
-import { usePreferredReducedMotion } from '@vueuse/core'
 import {
   FULL_DENSITIES,
   FULL_QUALITY,
@@ -11,7 +9,6 @@ import {
   gridSizes,
   type GalleryImage
 } from '~/lib/gallery'
-import { easings } from '~/composables/useAnimations'
 
 interface Props {
   images: GalleryImage[]
@@ -22,7 +19,7 @@ interface Props {
   baseUrl?: string
 }
 
-const props = withDefaults(defineProps<Props>(), { baseUrl: 'https://videre.cz' })
+const props = withDefaults(defineProps<Props>(), { baseUrl: 'https://www.videre.cz/' })
 
 const openIndex = ref<number | null>(null)
 let trigger: HTMLElement | null = null
@@ -57,40 +54,6 @@ const close = () => {
   // Send focus back where it came from, so keyboard users do not restart at the
   // top of the document.
   nextTick(() => trigger?.focus())
-}
-
-/* Reveal ------------------------------------------------------------------- */
-
-const reducedMotion = usePreferredReducedMotion()
-
-/**
- * Tiles cascade in as the mosaic scrolls into view. The delay is derived from
- * the index rather than a parent stagger so each tile animates independently of
- * how the grid reflows across breakpoints.
- */
-const reveal = (index: number) => {
-  if (reducedMotion.value === 'reduce') {
-    return {
-      initial: { opacity: 0 },
-      whileInView: { opacity: 1, transition: { duration: 0.01 } },
-      inViewOptions: { once: true }
-    }
-  }
-
-  return {
-    initial: { opacity: 0, y: 28, scale: 0.97 },
-    whileInView: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        duration: 0.75,
-        delay: Math.min(index, 5) * 0.07,
-        ease: easings.smooth
-      }
-    },
-    inViewOptions: { once: true, margin: '-80px' }
-  }
 }
 
 /* Layout ------------------------------------------------------------------- */
@@ -142,28 +105,27 @@ useHead({
 </script>
 
 <template>
-  <section aria-labelledby="gallery-heading" class="mb-12 mt-4">
-    <Motion tag="div" v-bind="reveal(0)" class="mb-8 md:mb-10">
+  <section aria-labelledby="gallery-heading" class="">
+    <div class="mb-6">
       <h2
         id="gallery-heading"
-        class="mb-3 text-3xl font-bold tracking-tight text-foreground md:text-4xl"
+        class="text-[1.4rem] font-semibold"
       >
         {{ heading }}
       </h2>
-      <p class="max-w-2xl text-lg leading-relaxed text-muted-foreground">
+      <p class="mt-1 text-muted">
         {{ lead }}
       </p>
-    </Motion>
+    </div>
 
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-      <Motion
+      <div
         v-for="(image, index) in images"
         :key="image.src"
-        v-bind="reveal(index)"
         :class="tileClass(image, index)"
       >
         <figure
-          class="group relative block h-full w-full overflow-hidden rounded-[1.25rem] bg-muted ring-1 ring-border/60 sm:rounded-[1.75rem]"
+          class="group relative block h-full w-full overflow-hidden rounded-panel bg-tint ring-1 ring-line"
         >
           <button
             type="button"
@@ -196,7 +158,7 @@ useHead({
               decoding="async"
               class="absolute inset-0 block h-full w-full"
               :img-attrs="{
-                class: 'h-full w-full object-cover transition-transform motion-reduce:transition-none [transition-duration:900ms] [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] motion-safe:group-hover:scale-[1.06]'
+                class: 'h-full w-full object-cover transition-transform motion-reduce:transition-none [transition-duration:300ms] [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] motion-safe:group-hover:scale-[1.03]'
               }"
             />
 
@@ -208,7 +170,7 @@ useHead({
             <!-- Hover is the only hint that a tile opens; on touch there is no
                  hover, so the badge stays put there instead. -->
             <span
-              class="zoom-hint pointer-events-none absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-background/85 text-foreground opacity-0 shadow-lg backdrop-blur transition-all duration-300 group-hover:opacity-100 motion-safe:translate-y-1 motion-safe:group-hover:translate-y-0"
+              class="zoom-hint pointer-events-none absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-control bg-surface text-foreground opacity-0 ring-1 ring-line transition-opacity duration-150 group-hover:opacity-100 motion-safe:translate-y-1 motion-safe:group-hover:translate-y-0"
               aria-hidden="true"
             >
               <Expand class="h-4 w-4" :stroke-width="2" />
@@ -221,7 +183,7 @@ useHead({
             {{ image.caption }}
           </figcaption>
         </figure>
-      </Motion>
+      </div>
     </div>
 
     <!-- Off-screen rather than display:none, so the fetch actually happens.

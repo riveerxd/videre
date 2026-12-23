@@ -36,7 +36,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
 <template>
   <DialogPortal>
     <DialogOverlay
-      class="fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
+      class="fixed inset-0 z-50 bg-ink/40 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:[animation-duration:300ms] data-[state=closed]:[animation-duration:180ms]"
     />
     <DialogContent
       :class="cn(sheetVariants({ side }), props.class)"
@@ -45,9 +45,10 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
       <slot />
 
       <DialogClose
-        class="absolute right-0.5 top-0.5 grid h-11 w-11 place-items-center rounded-md opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary"
+        aria-label="Zavřít menu"
+        class="absolute right-3 top-3 grid h-12 w-12 place-items-center rounded-control border border-line transition-colors duration-150 hover:bg-tint"
       >
-        <X class="w-4 h-4 text-muted-foreground" />
+        <X class="h-5 w-5" aria-hidden="true" />
       </DialogClose>
     </DialogContent>
   </DialogPortal>

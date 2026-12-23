@@ -178,7 +178,7 @@ onBeforeUnmount(() => {
     role="dialog"
     aria-modal="true"
     aria-label="Fotogalerie ordinace"
-    class="lightbox fixed inset-0 z-[100] flex flex-col overflow-hidden bg-white/90 backdrop-blur-xl"
+    class="lightbox fixed inset-0 z-[100] flex flex-col overflow-hidden bg-surface"
   >
     <!-- Header: counter + close -->
     <div class="flex flex-none items-center justify-between gap-4 px-4 py-3 sm:px-6">
@@ -189,7 +189,7 @@ onBeforeUnmount(() => {
       <button
         ref="closeButton"
         type="button"
-        class="grid h-11 w-11 place-items-center rounded-full text-muted-foreground outline-none ring-primary transition-colors duration-200 hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2"
+        class="grid h-11 w-11 place-items-center rounded-control text-muted-foreground outline-none ring-primary transition-colors duration-200 hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2"
         aria-label="Zavřít galerii"
         @click="emit('close')"
       >
@@ -216,7 +216,7 @@ onBeforeUnmount(() => {
         >
           <!-- Shrink-wraps the full-resolution image so the layers behind it
                align with the photo itself rather than with the stage. -->
-          <div class="relative overflow-hidden rounded-xl shadow-2xl ring-1 ring-border">
+          <div class="relative overflow-hidden rounded-panel ring-1 ring-line">
             <!-- First paint, from the inlined 20px placeholder. Costs nothing. -->
             <span
               class="absolute inset-0 scale-105 bg-cover bg-center blur-lg"
@@ -270,7 +270,7 @@ onBeforeUnmount(() => {
       <!-- Previous / next -->
       <button
         type="button"
-        class="absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-foreground shadow-lg outline-none ring-1 ring-border backdrop-blur transition-[background-color,transform] duration-200 hover:bg-white focus-visible:ring-2 focus-visible:ring-primary motion-safe:hover:scale-105 sm:left-4 sm:h-12 sm:w-12"
+        class="absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-control bg-surface text-foreground outline-none ring-1 ring-line transition-[background-color,transform] duration-150 hover:bg-tint focus-visible:ring-2 focus-visible:ring-primary motion-safe:hover:scale-105 sm:left-4 sm:h-12 sm:w-12"
         aria-label="Předchozí fotografie"
         @click="go(-1)"
       >
@@ -279,7 +279,7 @@ onBeforeUnmount(() => {
 
       <button
         type="button"
-        class="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-foreground shadow-lg outline-none ring-1 ring-border backdrop-blur transition-[background-color,transform] duration-200 hover:bg-white focus-visible:ring-2 focus-visible:ring-primary motion-safe:hover:scale-105 sm:right-4 sm:h-12 sm:w-12"
+        class="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-control bg-surface text-foreground outline-none ring-1 ring-line transition-[background-color,transform] duration-150 hover:bg-tint focus-visible:ring-2 focus-visible:ring-primary motion-safe:hover:scale-105 sm:right-4 sm:h-12 sm:w-12"
         aria-label="Následující fotografie"
         @click="go(1)"
       >
@@ -322,7 +322,7 @@ onBeforeUnmount(() => {
                 densities="1"
                 loading="lazy"
                 decoding="async"
-                class="h-12 w-9 object-cover sm:h-14 sm:w-[42px]"
+                class="h-12 w-11 object-cover sm:h-14 sm:w-12"
               />
             </button>
           </li>
@@ -341,14 +341,6 @@ onBeforeUnmount(() => {
 
 .track.is-dragging {
   cursor: grabbing;
-}
-
-/* The thumbnails are 36px wide by design. The pseudo-element pads the pointer
-   target out to 44px without pushing the rail wider. */
-.thumb::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
 }
 
 /* The rail stays swipeable; only the native scrollbar chrome is suppressed,

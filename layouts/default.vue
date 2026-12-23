@@ -1,15 +1,10 @@
 <template>
-  <div class="relative min-h-screen bg-background">
-    <!-- Decorative Background Elements -->
-    <!-- Decorative Background Elements -->
-    <AnimatedBackground />
-
-    <!-- Content -->
-    <Navbar />
+  <div class="flex min-h-screen flex-col">
+    <SiteHeader />
     <HolidayPopup />
-    <main class="relative z-10">
+    <main id="obsah" tabindex="-1" class="flex-1 outline-none">
       <slot />
     </main>
-    <Footer />
+    <SiteFooter />
   </div>
 </template>

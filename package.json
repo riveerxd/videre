@@ -7,10 +7,11 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@nuxt/icon": "^2.1.0",
+    "@fontsource-variable/lexend": "^5.3.1",
     "@nuxt/image": "^2.0.0",
     "@nuxtjs/robots": "^5.5.6",
     "@nuxtjs/sitemap": "^7.4.7",
@@ -18,14 +19,11 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-vue-next": "^0.553.0",
-    "motion-v": "^1.7.4",
     "nuxt": "^3.15.3",
     "nuxt-og-image": "^5.1.12",
-    "radix-vue": "^1.9.17",
     "reka-ui": "^2.6.0",
     "tailwind-merge": "^3.4.0",
-    "vue": "latest",
-    "vue3-marquee": "^4.2.2"
+    "vue": "latest"
   },
   "devDependencies": {
     "@nuxtjs/seo": "^2.0.3",
@@ -35,6 +33,7 @@
     "tailwindcss": "^3.4.17",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^5.7.3",
+    "vitest": "^3.2.7",
     "vue-tsc": "^3.1.3"
   }
 }
